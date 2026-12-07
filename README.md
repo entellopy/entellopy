@@ -22,7 +22,7 @@ Developing practical applications that transform data into insights, support dec
 -----
 #### 2. Industry Applications: Healthcare
 Applying AI, analytics and interactive technologies to healthcare management and operations.
-* **[AI in Healthcare – Prompting Lab](https://interactiveaihealthcare-alr5mynhaymrbmx33bptnw.streamlit.app/)**: Supportive dashboard to test prompting across different areas.
+* **[AI in Healthcare – Prompting Lab](https://interactiveaihealthcare-alr5mynhaymrbmx33bptnw.streamlit.app/)**: An interactive application to explore and practice AI prompting across different healthcare functions and professional scenarios.
 
 * **[AI in Healthcare – Operational Simulation](https://interactive-ai-healthcareops-simulation-ai-healthcarea-gedoes.streamlit.app/)**: Interactive simulation of healthcare operations, where AI-assisted decision-making supports inventory management, workforce allocation, equipment monitoring, and operational response.
 
