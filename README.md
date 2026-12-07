@@ -92,11 +92,9 @@ Developing practical frameworks and interactive applications to help organizatio
 ![JIRA](https://img.shields.io/badge/JIRA-273347?style=for-the-badge&logo=jira&logoColor=white)
 ![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
 
-**About the Founder**
-_Maria Elena Mejia_ is an economist with 12+ years of experience across analytics, digital strategy, research and operations.
+### **About the Founder**<br>
+_Maria Elena Mejia_ is an economist with 12+ years of experience across analytics, digital strategy, research and operations.<br>
 Her work explores the intersection of economic thinking, business performance, emerging technologies and applied AI.
-
-[LinkedIn](https://www.linkedin.com/in/mariaelenamp/) 
-[LinkedIn Entellopy] (https://www.linkedin.com/company/entellopy/home/?viewAsMember=true)
-
+**[LinkedIn](https://www.linkedin.com/in/mariaelenamp/)** <br>
+**[LinkedIn Entellopy] (https://www.linkedin.com/company/entellopy/home/?viewAsMember=true)** <br>
 **Entellopy — Empowering decisions by revealing hidden patterns.**
