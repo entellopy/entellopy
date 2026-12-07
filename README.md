@@ -1,6 +1,7 @@
 
-## ENTELLOPY Founded by Maria Elena Mejia | Economist <br>
-**Applied Analytics, AI & Strategic Intelligence**. 
+## ENTELLOPY
+Founded by Maria Elena Mejia | Economist <br>
+**Applied Analytics, AI & Strategic Intelligence**. <br>
 Researching complex challenges, developing practical applications, and turning data and technology into better decisions. 
 
 Entellopy explores how economic thinking, analytics and artificial intelligence can help organizations understand complex challenges, identify opportunities and make better decisions.<br>
