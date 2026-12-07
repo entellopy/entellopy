@@ -70,4 +70,5 @@ _Maria Elena Mejia_ is an economist with 12+ years of experience across analytic
 Her work explores the intersection of economic thinking, business performance, emerging technologies and applied AI.<br>
 **[Connect: Maria Elena Mejia – LinkedIn](https://www.linkedin.com/in/mariaelenamp/)** <br>
 **[Explore the practice: Entellopy – LinkedIn](https://www.linkedin.com/company/entellopy/home/?viewAsMember=true)** <br>
+
 **Entellopy — Empowering decisions by revealing hidden patterns.**
