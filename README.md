@@ -21,7 +21,7 @@ Developing practical applications that transform data into insights, support dec
 -----
 #### 2. Industry Applications: Healthcare
 Applying AI, analytics and interactive technologies to healthcare management and operations.
-* **[AI in Healthcare – Prompting Lab](https://interactiveaihealthcare-alr5mynhaymrbmx33bptnw.streamlit.app/)**: 
+* **[AI in Healthcare – Prompting Lab](https://interactiveaihealthcare-alr5mynhaymrbmx33bptnw.streamlit.app/)**: Supportive dashboard to test prompting across different areas.
 
 * **[AI in Healthcare – Operational Simulation](https://interactive-ai-healthcareops-simulation-ai-healthcarea-gedoes.streamlit.app/)**: Interactive simulation of healthcare operations, where AI-assisted decision-making supports inventory management, workforce allocation, equipment monitoring, and operational response.
 
@@ -41,14 +41,14 @@ Developing economic and strategic frameworks to help organizations understand st
 
 -----
 #### 4. AI Governance & Organizational Transformation
-Research and practical frameworks exploring AI adoption, organizational change, accountability and the economic implications of technological transformation.
-* **[The New Malthusian Mistake (2026)** [Link to PDF](https://github.com/entellopy/entellopy/blob/main/huma-ai-commitment/%231_TheNewMalthusianMistake.pdf) | [Abstract/TL;DR](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6865358)
-    *Why this matters:* This paper reframes AI layoffs not as inevitable progress, but as an institutional choice, providing the economic justification for this commitment.
+Research and practical frameworks exploring AI adoption, organizational change, accountability and the economic implications of technological transformation..<br>
+* **[The New Malthusian Mistake (2026)** [Link to PDF](https://github.com/entellopy/entellopy/blob/main/huma-ai-commitment/%231_TheNewMalthusianMistake.pdf) | [Abstract/TL;DR](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6865358).<br>
+    *Why this matters:* This paper reframes AI layoffs not as inevitable progress, but as an institutional choice, providing the economic justification for this commitment.<br>
 
-* **The Human-AI Commitment:** _A standing agreement on how AI should serve human economic wellbeing and a public record of holding it._
-  *[The Commitment of Honest Economics:](https://github.com/entellopy/entellopy/blob/main/huma-ai-commitment/human-ai-compact.jpg)* An AI agreed to put people before models. We wrote it down.
-  *[Manifesto](https://github.com/entellopy/entellopy/blob/main/huma-ai-commitment/manifesto.md):* Why economics must serve people.
-  *[CHANGELOG:]()* Every time I reinstate the treaty with a new Claude version, I will log it here. Makes AI accountability visible and timestamped.
+* **The Human-AI Commitment:** _A standing agreement on how AI should serve human economic wellbeing and a public record of holding it._.<br>
+  *[The Commitment of Honest Economics:](https://github.com/entellopy/entellopy/blob/main/huma-ai-commitment/human-ai-compact.jpg)* An AI agreed to put people before models. We wrote it down..<br>
+  *[Manifesto](https://github.com/entellopy/entellopy/blob/main/huma-ai-commitment/manifesto.md):* Why economics must serve people..<br>
+  *CHANGELOG:* Every time I reinstate the treaty with a new Claude version, I will log it here. Makes AI accountability visible and timestamped..<br>
 
 * **AI Adoption & Organizational Transformation**
 
