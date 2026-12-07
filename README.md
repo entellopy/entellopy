@@ -7,6 +7,7 @@ Researching complex challenges, developing practical applications, and turning d
 
 Entellopy explores how economic thinking, analytics and artificial intelligence can help organizations understand complex challenges, identify opportunities and make better decisions.<br>
 We combine research, strategic analysis and practical AI development to turn data and technology into actionable insights and accessible solutions.<br>
+
 **Core areas:** Data & Business Intelligence · Applied AI · Strategic Research · Digital Transformation <br>
 
 
@@ -42,12 +43,12 @@ Developing economic and strategic frameworks to help organizations understand st
 -----
 #### 4. AI Governance & Organizational Transformation
 Research and practical frameworks exploring AI adoption, organizational change, accountability and the economic implications of technological transformation..<br>
-* **[The New Malthusian Mistake (2026)** [Link to PDF](https://github.com/entellopy/entellopy/blob/main/huma-ai-commitment/%231_TheNewMalthusianMistake.pdf) | [Abstract/TL;DR](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6865358).<br>
+* **The New Malthusian Mistake (2026)** [Link to PDF](https://github.com/entellopy/entellopy/blob/main/huma-ai-commitment/%231_TheNewMalthusianMistake.pdf) | [Abstract/TL;DR](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6865358).<br>
     *Why this matters:* This paper reframes AI layoffs not as inevitable progress, but as an institutional choice, providing the economic justification for this commitment.<br>
 
 * **The Human-AI Commitment:** _A standing agreement on how AI should serve human economic wellbeing and a public record of holding it._.<br>
-  *[The Commitment of Honest Economics:](https://github.com/entellopy/entellopy/blob/main/huma-ai-commitment/human-ai-compact.jpg)* An AI agreed to put people before models. We wrote it down..<br>
-  *[Manifesto](https://github.com/entellopy/entellopy/blob/main/huma-ai-commitment/manifesto.md):* Why economics must serve people..<br>
+  *[The Commitment of Honest Economics:](https://github.com/entellopy/entellopy/blob/main/huma-ai-commitment/human-ai-compact.jpg)* An AI agreed to put people before models. We wrote it down.<br>
+  *[Manifesto](https://github.com/entellopy/entellopy/blob/main/huma-ai-commitment/manifesto.md):* Why economics must serve people.<br>
   *CHANGELOG:* Every time I reinstate the treaty with a new Claude version, I will log it here. Makes AI accountability visible and timestamped..<br>
 
 * **AI Adoption & Organizational Transformation**
