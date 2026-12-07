@@ -1,10 +1,14 @@
 
-## [Maria Elena Mejia](https://www.linkedin.com/in/mariaelenamp/) - **Economist Applying Analytics & AI to Business Performance and Growth | Research • Strategy • Technology** 
+## ENTELLOPY Founded by Maria Elena Mejia | Economist
+**Applied Analytics, AI & Strategic Intelligence**. 
+Researching complex challenges, developing practical applications, and turning data and technology into better decisions. 
 <img src="/assests/me.jpg" alt="My Photo" width="200"/><br>
-**Applying economic thinking, analytics, and AI to business performance and growth** 
-With 12+ years of experience across analytics, digital strategy, and operations, I work at the intersection of research, strategy, and technology to understand business challenges, improve processes, and support better decisions.
 
-Through Entellopy, I explore and develop practical applications of AI/ML, strategic foresight, and data-driven approaches to business transformation across industries.
+Entellopy explores how economic thinking, analytics and artificial intelligence can help organizations understand complex challenges, identify opportunities and make better decisions.
+
+We combine research, strategic analysis and practical AI development to turn data and technology into actionable insights and accessible solutions.
+
+**Core areas:** Data & Business Intelligence · Applied AI · Strategic Research · Digital Transformation
 
 ### A. Projects
 
@@ -83,8 +87,18 @@ Developing practical frameworks and interactive applications to help organizatio
 ![SEO](https://img.shields.io/badge/SEO-4285F4?style=for-the-badge&logo=google&logoColor=white)
 ![Digital Ads](https://img.shields.io/badge/Digital%20Ads-FF0000?style=for-the-badge&logo=google-ads&logoColor=white)
 
+
 - **Workflow & Productivity:**<br>
 ![Notion](https://img.shields.io/badge/Notion-000000?style=for-the-badge&logo=notion&logoColor=white)
 ![Trello](https://img.shields.io/badge/Trello-0052CC?style=for-the-badge&logo=trello&logoColor=white)
 ![JIRA](https://img.shields.io/badge/JIRA-273347?style=for-the-badge&logo=jira&logoColor=white)
 ![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
+
+**About the Founder**
+_Maria Elena Mejia_ is an economist with 12+ years of experience across analytics, digital strategy, research and operations.
+Her work explores the intersection of economic thinking, business performance, emerging technologies and applied AI.
+
+[LinkedIn](https://www.linkedin.com/in/mariaelenamp/) 
+[LinkedIn Entellopy] (https://www.linkedin.com/company/entellopy/home/?viewAsMember=true)
+
+**Entellopy — Empowering decisions by revealing hidden patterns.**
