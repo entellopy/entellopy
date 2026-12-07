@@ -17,10 +17,10 @@ _Collection of work where I apply **Analytics**, **Machine Learning**, and **Str
 * **[1.1. Business Cases & Industry Analysis](https://github.com/entellopy/entellopy/blob/main/business-industry-cases/OVERVIEW.md)**: Structured case studies and sector-specific deep dives. Each illustrates how analytics and strategy uncover opportunities and disruptions across industries.
 * **[1.2. Management & Leadership Strategy](https://github.com/entellopy/management/blob/main/ceo-simulation/README.md):** Explorations into organizational design, leadership, and decision-making frameworks.
 #### 2. The Content Hub 
-* **[2.1. The Strategic Lab (PRO Layer):](https://www.patreon.com/posts/lab-directory-147782947)** Strategic briefings, execution toolkits, frameworks, deep-dive advisory reports, and the business logic behind AI experiments. <br>
+
 * **[2.2. The Trend Forecast (Bi-Weekly Insights):](https://www.linkedin.com/newsletters/the-trend-forecast-7391511619350052864/)** Signals and foresight on global shifts, with practical applications. <br>
-* **[2.3. The Strategic Foundations (Amazon eBooks):](https://www.amazon.com/dp/B0G545RHZB)** Cases on Metrics, Operations, and Decision-making. <br>
-* **[2.4. The Workflow Playbook:](https://github.com/entellopy/Hands-On-workflows)** Hands-on workflows for simplifying processes with AI (free eBook now).
+
+
 
 #### 3. The Economics Lab
 
@@ -37,7 +37,7 @@ _A standing agreement on how AI should serve human economic wellbeing and a publ
 
 ---
 #### 5. Applied AI/ML Lab
-* **[5.1. Interactive Training Hub](https://interactive-training-app-fp8pyjehmhqfxdyqtkx3ey.streamlit.app/)**: Hands-on, interactive learning platform built with Python & Streamlit.
+
 * **[5.2. Retention Interactive Dashboard](https://f4uz4csdpz6hrvxqqmzgrj.streamlit.app/)**: Interactive HR analytics dashboard to explore employee attrition patterns, identify retention drivers, and support data-informed workforce decisions.
 
 #### 6. Applied AI in Healthcare
@@ -51,10 +51,21 @@ _A standing agreement on how AI should serve human economic wellbeing and a publ
 #### 8. AI Governance & Organizational Transformation
 Developing practical frameworks and interactive applications to help organizations assess AI adoption, evaluate its organizational implications, and guide responsible implementation.
 
+-------
+#### 5. Knowledge & Learning Resources
+Educational resources, practical workflows and publications exploring the application of analytics, AI and strategic thinking.
+* **[Interactive Training Hub](https://interactive-training-app-fp8pyjehmhqfxdyqtkx3ey.streamlit.app/)**: Hands-on, interactive learning platform built with Python & Streamlit.
+
+* **[The Workflow Playbook:](https://github.com/entellopy/Hands-On-workflows)** Hands-on workflows for simplifying processes with AI (free eBook now).
+
+* **[The Strategic Lab (PRO Layer):](https://www.patreon.com/posts/lab-directory-147782947)** Strategic briefings, execution toolkits, frameworks, deep-dive advisory reports, and the business logic behind AI experiments. <br>
+
+* **[Strategic Foundations - Amazon eBooks:](https://www.amazon.com/dp/B0G545RHZB)** Cases on Metrics, Operations, and Decision-making. <br>
+
 
 ### **About the Founder**<br>
 _Maria Elena Mejia_ is an economist with 12+ years of experience across analytics, digital strategy, research and operations.<br>
-Her work explores the intersection of economic thinking, business performance, emerging technologies and applied AI.
-**[Connect: Maria Elena Mejia – LinkedIn] (https://www.linkedin.com/in/mariaelenamp/)** <br>
+Her work explores the intersection of economic thinking, business performance, emerging technologies and applied AI.<br>
+**[Connect: Maria Elena Mejia – LinkedIn](https://www.linkedin.com/in/mariaelenamp/)** <br>
 **[Explore the practice: Entellopy – LinkedIn](https://www.linkedin.com/company/entellopy/home/?viewAsMember=true)** <br>
 **Entellopy — Empowering decisions by revealing hidden patterns.**
