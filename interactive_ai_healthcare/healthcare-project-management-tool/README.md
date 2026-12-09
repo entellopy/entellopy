@@ -1,19 +1,16 @@
 # Healthcare Project Builder | Clínica Horizonte
 
 **An interactive educational prototype for structuring healthcare data-management projects.**
-
-Developed by **Maria Elena Mejia | Entellopy**  
+ 
 Application language: Spanish  
 Project status: **Initial prototype (v0.1)**
 
 ## Overview
-
 Healthcare Project Builder is a browser-based planning tool designed for healthcare professionals and managers who need to structure an improvement project involving health data, information systems, interoperability, privacy, quality, risk management, and implementation planning.
 
 The prototype uses a fictional healthcare organization, **Clínica Horizonte**, as its demonstration case. Its purpose is educational: to help users move from a project idea to a structured plan that can be reviewed and discussed by a multidisciplinary team.
 
 ## What it includes
-
 The application is organized into five sections:
 
 1. **Project summary** — project definition, scope, objectives, expected outcomes, and an editable project charter.
@@ -25,7 +22,6 @@ The application is organized into five sections:
 Additional functions include local browser saving, JSON import/export, selected CSV exports, and print/PDF output.
 
 ## How it works
-
 - Built with **HTML, CSS, and vanilla JavaScript**.
 - No framework, package installation, external library, API key, or backend is required.
 - The initial project structure is generated using predefined local rules and templates.
