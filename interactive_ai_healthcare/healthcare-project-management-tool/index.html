@@ -1,0 +1,3523 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Healthcare Project Builder | Clínica Horizonte</title>
+  <style>
+    /* ==========================================================================
+       SISTEMA DE DISEÑO CLÍNICO Y TOKENS VISUALES (SIN DEPENDENCIAS EXTERNAS)
+       ========================================================================== */
+    :root {
+      --primary: #0f4c81;
+      --primary-dark: #09355c;
+      --primary-light: #e6f0f8;
+      --secondary: #0d9488;
+      --secondary-light: #e6f7f5;
+      --accent: #2563eb;
+      --bg-app: #f4f7fa;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --border: #dce4ec;
+      --border-strong: #cbd5e1;
+      --text-main: #1e293b;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      /* Semáforos y estados */
+      --risk-low-bg: #dcfce7;
+      --risk-low-text: #166534;
+      --risk-med-bg: #fef9c3;
+      --risk-med-text: #854d0e;
+      --risk-high-bg: #ffedd5;
+      --risk-high-text: #9a3412;
+      --risk-crit-bg: #fee2e2;
+      --risk-crit-text: #991b1b;
+
+      --status-done-bg: #d1fae5;
+      --status-done-text: #065f46;
+      --status-prog-bg: #dbeafe;
+      --status-prog-text: #1e40af;
+      --status-pend-bg: #f1f5f9;
+      --status-pend-text: #475569;
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.14);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      line-height: 1.5;
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==========================================================================
+       BANNER PERMANENTE EDUCATIVO Y DE SEGURIDAD
+       ========================================================================== */
+    .safety-banner {
+      background: linear-gradient(90deg, #09355c 0%, #0f4c81 100%);
+      color: #f8fafc;
+      padding: 10px 20px;
+      font-size: 12.5px;
+      border-bottom: 3px solid var(--secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .safety-banner-content {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      max-width: 1200px;
+    }
+
+    .safety-icon {
+      background: rgba(255, 255, 255, 0.16);
+      color: #5eead4;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+
+    .safety-details-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 5px 11px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+
+    .safety-details-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    /* ==========================================================================
+       CABECERA PRINCIPAL Y BARRA DE ACCIONES
+       ========================================================================== */
+    .app-header {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-top {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand-area {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 800;
+      font-size: 20px;
+      box-shadow: 0 3px 8px rgba(15, 76, 129, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-title h1 {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      letter-spacing: -0.2px;
+    }
+
+    .brand-title p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Progreso global */
+    .global-progress-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 16px;
+      min-width: 260px;
+      flex: 1;
+      max-width: 360px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      height: 9px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+      width: 0%;
+    }
+
+    /* Barra de herramientas */
+    .toolbar {
+      max-width: 1440px;
+      margin: 14px auto 0 auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Botones estándar */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .btn:hover {
+      background: var(--bg-subtle);
+      border-color: #94a3b8;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      border-color: var(--primary-dark);
+    }
+
+    .btn-magic {
+      background: linear-gradient(135deg, #0f4c81 0%, #0d9488 100%);
+      color: #ffffff;
+      border: none;
+      padding: 8px 15px;
+      box-shadow: 0 2px 8px rgba(13, 148, 136, 0.28);
+    }
+
+    .btn-magic:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--secondary-light);
+      color: #0f766e;
+      border-color: #99f6e4;
+    }
+
+    .btn-secondary:hover {
+      background: #ccfbf1;
+    }
+
+    .btn-danger {
+      background: #fef2f2;
+      color: #b91c1c;
+      border-color: #fecaca;
+    }
+
+    .btn-danger:hover {
+      background: #fee2e2;
+    }
+
+    .btn-sm {
+      padding: 4px 9px;
+      font-size: 12px;
+    }
+
+    .csv-group {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .csv-group select {
+      border: none;
+      background: transparent;
+      padding: 6px 8px;
+      font-size: 12px;
+      color: var(--text-main);
+      font-weight: 500;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .csv-group button {
+      border: none;
+      border-left: 1px solid var(--border-strong);
+      border-radius: 0;
+      background: #ffffff;
+      padding: 6px 10px;
+    }
+
+    /* ==========================================================================
+       NAVEGACIÓN POR 5 PESTAÑAS
+       ========================================================================== */
+    .nav-wrapper {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+
+    .tabs-nav {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      overflow-x: auto;
+      padding: 0 20px;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 13px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .tab-btn:hover {
+      color: var(--primary);
+      background: var(--bg-subtle);
+    }
+
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .tab-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .tab-btn.active .tab-num {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       CONTENEDOR PRINCIPAL Y TARJETAS
+       ========================================================================== */
+    .main-container {
+      max-width: 1440px;
+      margin: 22px auto;
+      padding: 0 20px 40px 20px;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Guía contextual por pestaña */
+    .context-guide {
+      background: linear-gradient(to right, var(--primary-light), #f0f9ff);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 13px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .context-guide h3 {
+      font-size: 13.5px;
+      color: var(--primary-dark);
+      margin-bottom: 3px;
+    }
+
+    .context-guide p {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-subtitle {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ==========================================================================
+       FORMULARIOS Y GRID
+       ========================================================================== */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 8px 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-family: inherit;
+      color: var(--text-main);
+      background: #ffffff;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.12);
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 74px;
+    }
+
+    /* ==========================================================================
+       PESTAÑA 1: TARJETA EJECUTIVA Y ACTA DE INICIO
+       ========================================================================== */
+    .summary-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .exec-card {
+      background: linear-gradient(145deg, #ffffff 0%, #f8fbff 100%);
+      border: 1px solid #bfdbfe;
+      border-top: 4px solid var(--primary);
+    }
+
+    .exec-badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .exec-item {
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .exec-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    .exec-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .exec-val {
+      font-size: 13.5px;
+      color: var(--text-main);
+      margin-top: 2px;
+      white-space: pre-line;
+    }
+
+    .charter-box {
+      background: #fdfefe;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-top: 14px;
+    }
+
+    /* ==========================================================================
+       TABLAS DE DATOS, RIESGOS Y PLANIFICADOR
+       ========================================================================== */
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 12.5px;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: var(--text-secondary);
+      font-weight: 700;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background-color: #f8fafc;
+    }
+
+    /* Etiquetas y Badges */
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-sens-publica { background: #e0f2fe; color: #0369a1; }
+    .badge-sens-interna { background: #f1f5f9; color: #334155; }
+    .badge-sens-confidencial { background: #fef3c7; color: #92400e; }
+    .badge-sens-salud { background: #fce7f3; color: #9d174d; }
+
+    .badge-id-directo { background: #fee2e2; color: #991b1b; }
+    .badge-id-indirecto { background: #ffedd5; color: #9a3412; }
+    .badge-id-noid { background: #dcfce7; color: #166534; }
+
+    .risk-bajo { background: var(--risk-low-bg); color: var(--risk-low-text); }
+    .risk-medio { background: var(--risk-med-bg); color: var(--risk-med-text); }
+    .risk-alto { background: var(--risk-high-bg); color: var(--risk-high-text); }
+    .risk-critico { background: var(--risk-crit-bg); color: var(--risk-crit-text); }
+
+    .status-completado { background: var(--status-done-bg); color: var(--status-done-text); }
+    .status-curso { background: var(--status-prog-bg); color: var(--status-prog-text); }
+    .status-pendiente { background: var(--status-pend-bg); color: var(--status-pend-text); }
+
+    .fictional-notice {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ==========================================================================
+       PESTAÑA 3: DIAGRAMA VISUAL DE FLUJO DE DATOS E INTEROPERABILIDAD
+       ========================================================================== */
+    .flow-diagram-container {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 14px;
+      overflow-x: auto;
+      margin-bottom: 20px;
+    }
+
+    .flow-nodes-track {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      min-width: max-content;
+      padding-bottom: 6px;
+    }
+
+    .flow-node {
+      width: 215px;
+      background: #ffffff;
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .flow-node:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .flow-node.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.15);
+    }
+
+    .flow-step-num {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+
+    .flow-node-title {
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .flow-node-sys {
+      font-size: 11.5px;
+      color: var(--secondary);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .flow-node-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 6px;
+      margin-top: 6px;
+    }
+
+    .flow-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      padding: 0 2px;
+    }
+
+    .stage-editor-panel {
+      background: #f8fafc;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    /* ==========================================================================
+       PESTAÑA 4: MATRIZ RACI Y CONTROLES DE PROTECCIÓN
+       ========================================================================== */
+    .raci-legend {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: var(--bg-subtle);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+      font-size: 12px;
+    }
+
+    .raci-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .raci-code {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      font-weight: 800;
+      font-size: 11.5px;
+    }
+
+    .raci-R { background: #dbeafe; color: #1e40af; }
+    .raci-A { background: #fce7f3; color: #9d174d; }
+    .raci-C { background: #fef3c7; color: #92400e; }
+    .raci-I { background: #e2e8f0; color: #334155; }
+
+    .raci-select {
+      padding: 4px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 14px;
+    }
+
+    .control-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      background: var(--bg-subtle);
+    }
+
+    /* ==========================================================================
+       PESTAÑA 5: KPIs Y DIAGRAMA DE GANTT DINÁMICO
+       ========================================================================== */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 4px;
+    }
+
+    .kpi-sub {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    /* Diagrama de Gantt */
+    .gantt-wrapper {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+      background: #ffffff;
+    }
+
+    .gantt-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 900px;
+    }
+
+    .gantt-table th {
+      background: #f1f5f9;
+      font-size: 11px;
+      text-align: center;
+      padding: 8px 4px;
+      border-right: 1px solid var(--border);
+    }
+
+    .gantt-table th.gantt-task-col {
+      text-align: left;
+      padding-left: 12px;
+      width: 260px;
+      min-width: 240px;
+      position: sticky;
+      left: 0;
+      z-index: 5;
+      background: #f1f5f9;
+    }
+
+    .gantt-table td.gantt-task-cell {
+      position: sticky;
+      left: 0;
+      background: #ffffff;
+      z-index: 4;
+      border-right: 2px solid var(--border-strong);
+      font-weight: 600;
+      font-size: 12px;
+      padding: 8px 12px;
+    }
+
+    .gantt-timeline-cell {
+      padding: 6px 0;
+      position: relative;
+      background-image: linear-gradient(to right, #f1f5f9 1px, transparent 1px);
+    }
+
+    .gantt-bar-container {
+      position: relative;
+      height: 24px;
+      width: 100%;
+    }
+
+    .gantt-bar {
+      position: absolute;
+      top: 2px;
+      height: 20px;
+      border-radius: 5px;
+      background: #93c5fd;
+      border: 1px solid #2563eb;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #0f172a;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      transition: all 0.25s ease;
+    }
+
+    .gantt-bar-progress {
+      height: 100%;
+      background: #2563eb;
+      opacity: 0.45;
+    }
+
+    .gantt-bar.bar-completado {
+      background: #6ee7b7;
+      border-color: #059669;
+    }
+    .gantt-bar.bar-completado .gantt-bar-progress {
+      background: #059669;
+    }
+
+    .gantt-bar.bar-pendiente {
+      background: #e2e8f0;
+      border-color: #64748b;
+    }
+
+    .gantt-bar-label {
+      position: relative;
+      z-index: 2;
+      padding: 0 6px;
+      white-space: nowrap;
+    }
+
+    .gantt-milestone-row td.gantt-task-cell {
+      background: #fffbeb;
+      color: #92400e;
+    }
+
+    .gantt-diamond {
+      position: absolute;
+      top: 4px;
+      width: 15px;
+      height: 15px;
+      background: #d97706;
+      border: 2px solid #78350f;
+      transform: rotate(45deg);
+      margin-left: -7px;
+    }
+
+    /* ==========================================================================
+       MODALES Y NOTIFICACIONES TOAST
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      max-width: 680px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      padding: 22px;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toast {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      box-shadow: var(--shadow-md);
+      border-left: 4px solid var(--secondary);
+      animation: fadeIn 0.2s ease;
+    }
+
+    /* ==========================================================================
+       PIE DE PÁGINA EDUCATIVO
+       ========================================================================== */
+    .app-footer {
+      max-width: 1440px;
+      margin: 0 auto 30px auto;
+      padding: 16px 20px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .app-footer ul {
+      margin-top: 6px;
+      padding-left: 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 4px 18px;
+    }
+
+    /* ==========================================================================
+       RESPONSIVIDAD (TABLETS Y PANTALLAS MEDIANAS)
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .summary-layout {
+        grid-template-columns: 1fr;
+      }
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .app-header { padding: 12px 14px; }
+      .main-container { padding: 0 12px 30px 12px; }
+      .global-progress-box { max-width: 100%; }
+    }
+
+    /* ==========================================================================
+       ESTILOS OPTIMIZADOS PARA IMPRESIÓN / PDF
+       ========================================================================== */
+    @media print {
+      body { background: #ffffff; font-size: 11.5px; }
+      .toolbar, .nav-wrapper, .btn, .csv-group, .safety-details-btn, .toast-container, .no-print {
+        display: none !important;
+      }
+      .safety-banner {
+        background: #f1f5f9 !important;
+        color: #0f172a !important;
+        border: 1px solid #94a3b8;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .safety-icon {
+        background: #0f4c81 !important;
+        color: #ffffff !important;
+      }
+      .tab-panel {
+        display: block !important;
+        page-break-before: always;
+        margin-bottom: 24px;
+      }
+      #panel-1 {
+        page-break-before: avoid;
+      }
+      .card {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+        break-inside: avoid;
+      }
+      .main-container {
+        max-width: 100%;
+        margin: 10px 0;
+        padding: 0;
+      }
+      .summary-layout {
+        grid-template-columns: 1fr;
+      }
+      .flow-nodes-track {
+        flex-wrap: wrap;
+        min-width: auto;
+      }
+      .flow-arrow {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BANNER PERMANENTE DE AVISO EDUCATIVO Y DE SEGURIDAD -->
+  <div class="safety-banner" role="region" aria-label="Aviso educativo y de seguridad">
+    <div class="safety-banner-content">
+      <span class="safety-icon">PROTOTIPO EDUCATIVO</span>
+      <div>
+        <strong>Aviso importante:</strong> Esta herramienta es un prototipo educativo para estructurar proyectos de gestión de datos en salud. No sustituye los sistemas institucionales, la evaluación jurídica, los protocolos de seguridad ni la validación técnica. <strong>Utilice exclusivamente información ficticia o debidamente autorizada.</strong>
+      </div>
+    </div>
+    <button type="button" class="safety-details-btn" onclick="openModal('modal-safety')">Ver alcance y salvaguardas</button>
+  </div>
+
+  <!-- CABECERA PRINCIPAL -->
+  <header class="app-header">
+    <div class="header-top">
+      <div class="brand-area">
+        <div class="brand-logo" aria-hidden="true">+H</div>
+        <div class="brand-title">
+          <h1>Healthcare Project Builder | Clínica Horizonte</h1>
+          <p>Diplomado en Inteligencia Artificial en Salud y Gestión de Datos · Diseñador Integral de Proyectos</p>
+        </div>
+      </div>
+
+      <div class="global-progress-box">
+        <div class="progress-header">
+          <span>Completitud estructural del proyecto</span>
+          <span id="global-progress-text">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="global-progress-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BARRA DE ACCIONES RÁPIDAS -->
+    <div class="toolbar">
+      <div class="toolbar-group">
+        <button type="button" class="btn btn-magic" onclick="generateInitialProjectStructure()">
+          ✦ Generar estructura inicial del proyecto
+        </button>
+        <button type="button" class="btn btn-secondary" onclick="openModal('modal-guide')">
+          ? ¿Cómo utilizar esta herramienta?
+        </button>
+      </div>
+
+      <div class="toolbar-group">
+        <button type="button" class="btn" onclick="saveToLocalStorage(true)">Guardar en navegador</button>
+        <button type="button" class="btn" onclick="exportProjectJSON()">Exportar JSON</button>
+        <button type="button" class="btn" onclick="document.getElementById('import-json-input').click()">Importar JSON</button>
+        <input type="file" id="import-json-input" accept=".json,application/json" style="display:none" onchange="importProjectJSON(event)" />
+
+        <div class="csv-group">
+          <select id="csv-table-selector" aria-label="Seleccionar tabla para exportar a CSV">
+            <option value="inventory">CSV: Inventario de datos</option>
+            <option value="risks">CSV: Matriz de riesgos</option>
+            <option value="activities">CSV: Plan de actividades</option>
+          </select>
+          <button type="button" class="btn" onclick="exportSelectedCSV()">Exportar CSV</button>
+        </div>
+
+        <button type="button" class="btn" onclick="window.print()">Imprimir / PDF</button>
+        <button type="button" class="btn btn-danger" onclick="confirmResetDemo()">Restaurar demo</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAVEGACIÓN POR 5 PESTAÑAS -->
+  <nav class="nav-wrapper" aria-label="Secciones del proyecto">
+    <div class="tabs-nav" role="tablist">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="1" onclick="switchTab(1)">
+        <span class="tab-num">1</span> Resumen del proyecto
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="2" onclick="switchTab(2)">
+        <span class="tab-num">2</span> Datos y sistemas
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="3" onclick="switchTab(3)">
+        <span class="tab-num">3</span> Flujo e interoperabilidad
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="4" onclick="switchTab(4)">
+        <span class="tab-num">4</span> Privacidad, calidad y riesgos
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="5" onclick="switchTab(5)">
+        <span class="tab-num">5</span> Gestión y seguimiento
+      </button>
+    </div>
+  </nav>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="main-container">
+
+    <!-- ======================================================================
+         PESTAÑA 1 — RESUMEN DEL PROYECTO
+         ====================================================================== -->
+    <section id="panel-1" class="tab-panel active">
+      <div class="context-guide">
+        <div>
+          <h3>¿Qué registrar aquí y por qué importa?</h3>
+          <p>Define la identidad estratégica, el problema clínico u operativo, el alcance y los resultados esperados. Esta información alimenta automáticamente el Acta de Inicio, las sugerencias de riesgos y el cronograma de implementación.</p>
+        </div>
+      </div>
+
+      <div class="summary-layout">
+        <!-- Formulario principal -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Definición y alcance del proyecto</h2>
+              <p class="card-subtitle">Complete o edite los campos institucionales ficticios o de su caso de estudio</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="p-name">Nombre del proyecto</label>
+              <input type="text" id="p-name" class="form-control" oninput="updateSummaryField('name', this.value)" />
+            </div>
+            <div class="form-group">
+              <label for="p-institution">Institución o área responsable</label>
+              <input type="text" id="p-institution" class="form-control" oninput="updateSummaryField('institution', this.value)" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="p-owner">Responsable / Líder del proyecto</label>
+              <input type="text" id="p-owner" class="form-control" oninput="updateSummaryField('owner', this.value)" />
+            </div>
+            <div class="form-group">
+              <label for="p-duration">Duración estimada</label>
+              <input type="text" id="p-duration" class="form-control" oninput="updateSummaryField('duration', this.value)" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="p-problem">Problema u oportunidad identificada</label>
+            <textarea id="p-problem" class="form-control" oninput="updateSummaryField('problem', this.value)"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="p-justification">Justificación</label>
+            <textarea id="p-justification" class="form-control" oninput="updateSummaryField('justification', this.value)"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="p-general-obj">Objetivo general</label>
+            <textarea id="p-general-obj" class="form-control" oninput="updateSummaryField('generalObj', this.value)"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="p-specific-obj">Objetivos específicos</label>
+            <textarea id="p-specific-obj" class="form-control" rows="4" oninput="updateSummaryField('specificObj', this.value)"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="p-scope">Alcance del proyecto (qué incluye y qué excluye)</label>
+            <textarea id="p-scope" class="form-control" oninput="updateSummaryField('scope', this.value)"></textarea>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="p-areas">Áreas involucradas</label>
+              <textarea id="p-areas" class="form-control" oninput="updateSummaryField('areas', this.value)"></textarea>
+            </div>
+            <div class="form-group">
+              <label for="p-beneficiaries">Población o procesos beneficiados</label>
+              <textarea id="p-beneficiaries" class="form-control" oninput="updateSummaryField('beneficiaries', this.value)"></textarea>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="p-outcomes">Resultados esperados</label>
+            <textarea id="p-outcomes" class="form-control" oninput="updateSummaryField('outcomes', this.value)"></textarea>
+          </div>
+        </div>
+
+        <!-- Columna derecha: Tarjeta resumen + Acta de inicio -->
+        <div>
+          <div class="card exec-card">
+            <div class="card-header">
+              <div>
+                <span class="exec-badge">Ficha Ejecutiva en Vivo</span>
+                <h2 class="card-title" style="margin-top:6px;" id="exec-title-display">—</h2>
+              </div>
+            </div>
+
+            <div class="exec-item">
+              <div class="exec-label">Institución y Liderazgo</div>
+              <div class="exec-val" id="exec-inst-display">—</div>
+            </div>
+            <div class="exec-item">
+              <div class="exec-label">Duración Estimada</div>
+              <div class="exec-val" id="exec-dur-display">—</div>
+            </div>
+            <div class="exec-item">
+              <div class="exec-label">Problema Central</div>
+              <div class="exec-val" id="exec-prob-display">—</div>
+            </div>
+            <div class="exec-item">
+              <div class="exec-label">Objetivo General</div>
+              <div class="exec-val" id="exec-obj-display">—</div>
+            </div>
+            <div class="exec-item">
+              <div class="exec-label">Áreas y Beneficiarios</div>
+              <div class="exec-val" id="exec-areas-display">—</div>
+            </div>
+          </div>
+
+          <!-- Acta de inicio del proyecto -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Acta de inicio del proyecto</h2>
+                <p class="card-subtitle">Síntesis formal inicial editable (sincronizada con la ficha del proyecto)</p>
+              </div>
+              <button type="button" class="btn btn-sm btn-secondary no-print" onclick="syncCharterFromSummary()">Sincronizar desde formulario</button>
+            </div>
+
+            <div class="form-group">
+              <label for="c-purpose">1. Propósito del proyecto</label>
+              <textarea id="c-purpose" class="form-control" oninput="updateCharterField('purpose', this.value)"></textarea>
+            </div>
+            <div class="form-group">
+              <label for="c-scope">2. Alcance formal</label>
+              <textarea id="c-scope" class="form-control" oninput="updateCharterField('scope', this.value)"></textarea>
+            </div>
+            <div class="form-group">
+              <label for="c-outcomes">3. Resultados esperados y entregables clave</label>
+              <textarea id="c-outcomes" class="form-control" oninput="updateCharterField('outcomes', this.value)"></textarea>
+            </div>
+            <div class="form-group">
+              <label for="c-stakeholders">4. Actores involucrados</label>
+              <textarea id="c-stakeholders" class="form-control" oninput="updateCharterField('stakeholders', this.value)"></textarea>
+            </div>
+            <div class="form-group">
+              <label for="c-assumptions">5. Supuestos iniciales y restricciones</label>
+              <textarea id="c-assumptions" class="form-control" oninput="updateCharterField('assumptions', this.value)"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 2 — DATOS Y SISTEMAS DE INFORMACIÓN
+         ====================================================================== -->
+    <section id="panel-2" class="tab-panel">
+      <div class="context-guide">
+        <div>
+          <h3>¿Qué registrar aquí y por qué importa?</h3>
+          <p>Identifique las fuentes de datos clínicos y administrativos, las variables críticas y su nivel de sensibilidad. Clasificar los identificadores directos e indirectos es indispensable para diseñar la anonimización y el flujo de datos en las siguientes pestañas.</p>
+        </div>
+      </div>
+
+      <div class="fictional-notice">
+        <strong>Nota metodológica:</strong> Los registros precargados corresponden a sistemas ficticios de <em>Clínica Horizonte</em> con fines exclusivamente ilustrativos y educativos. No representan sistemas institucionales reales ni contienen información de pacientes reales.
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Inventario de fuentes de datos y sistemas de información</h2>
+            <p class="card-subtitle">Clasifique sensibilidad e identificabilidad; estas fuentes estarán disponibles en el flujo de la Pestaña 3</p>
+          </div>
+          <div class="toolbar-group no-print">
+            <select id="filter-id-class" class="form-control" style="width:auto;" onchange="renderInventoryTable()">
+              <option value="ALL">Todas las clasificaciones de ID</option>
+              <option value="Identificadores directos">Identificadores directos</option>
+              <option value="Identificadores indirectos">Identificadores indirectos</option>
+              <option value="Variables no identificativas">Variables no identificativas</option>
+            </select>
+            <button type="button" class="btn btn-primary" onclick="openInventoryModal()">+ Agregar fuente de datos</button>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Fuente / Sistema</th>
+                <th>Tipo de información</th>
+                <th>Variables relevantes</th>
+                <th>Área responsable</th>
+                <th>Finalidad de uso</th>
+                <th>Sensibilidad</th>
+                <th>Clasificación ID</th>
+                <th>Problemas identificados</th>
+                <th>Observaciones</th>
+                <th class="no-print">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="inventory-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 3 — FLUJO DE DATOS E INTEROPERABILIDAD
+         ====================================================================== -->
+    <section id="panel-3" class="tab-panel">
+      <div class="context-guide">
+        <div>
+          <h3>¿Qué registrar aquí y por qué importa?</h3>
+          <p>Mapee el recorrido extremo a extremo de los datos en salud. Haga clic sobre cualquier etapa del diagrama para editar sus entradas, salidas, sistemas vinculados (desde la Pestaña 2), validaciones y puntos críticos. Puede enviar directamente los riesgos detectados a la Pestaña 4.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Diagrama interactivo del ciclo y flujo de datos</h2>
+            <p class="card-subtitle">Seleccione un nodo para ver o editar sus detalles técnicos y operativos</p>
+          </div>
+          <button type="button" class="btn btn-primary no-print" onclick="addNewFlowStage()">+ Agregar etapa al flujo</button>
+        </div>
+
+        <!-- Visualización de nodos conectados -->
+        <div class="flow-diagram-container">
+          <div class="flow-nodes-track" id="flow-nodes-track"></div>
+        </div>
+
+        <!-- Editor de la etapa seleccionada -->
+        <div class="stage-editor-panel" id="stage-editor-panel"></div>
+      </div>
+
+      <!-- Evaluación de interoperabilidad -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Evaluación crítica de interoperabilidad</h2>
+            <p class="card-subtitle">La conexión física entre sistemas no garantiza interoperabilidad semántica ni calidad. Documente las brechas reales.</p>
+          </div>
+        </div>
+
+        <div class="table-responsive" style="margin-bottom:16px;">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:32%;">Dimensión / Pregunta clave</th>
+                <th style="width:15%;">Estado actual</th>
+                <th>Evidencia, brechas o limitaciones documentadas</th>
+              </tr>
+            </thead>
+            <tbody id="interop-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="form-group">
+          <label for="interop-summary-notes">Síntesis de limitaciones estructurales de interoperabilidad y dependencias manuales</label>
+          <textarea id="interop-summary-notes" class="form-control" oninput="updateInteropSummary(this.value)"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 4 — PRIVACIDAD, CALIDAD Y GESTIÓN DE RIESGOS
+         ====================================================================== -->
+    <section id="panel-4" class="tab-panel">
+      <div class="context-guide">
+        <div>
+          <h3>¿Qué registrar aquí y por qué importa?</h3>
+          <p>Evalúe los riesgos asociados a privacidad, seguridad, calidad e inteligencia artificial a lo largo del flujo. El nivel de riesgo se calcula automáticamente. Defina responsabilidades mediante la matriz RACI y documente las salvaguardas técnicas y organizativas.</p>
+        </div>
+      </div>
+
+      <!-- A. Registro de riesgos -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Registro y valoración de riesgos del ciclo de datos</h2>
+            <p class="card-subtitle">Cálculo automático según Probabilidad × Impacto (orientativo para validación institucional)</p>
+          </div>
+          <button type="button" class="btn btn-primary no-print" onclick="openRiskModal()">+ Agregar riesgo</button>
+        </div>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Riesgo identificado</th>
+                <th>Etapa del proceso</th>
+                <th>Tipo de riesgo</th>
+                <th>Probabilidad</th>
+                <th>Impacto</th>
+                <th>Nivel calculado</th>
+                <th>Medida de control</th>
+                <th>Responsable</th>
+                <th>Estado</th>
+                <th class="no-print">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="risks-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- B. Matriz RACI -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Matriz de responsabilidades RACI</h2>
+            <p class="card-subtitle">Asigne roles claros por cada actividad clave de gobernanza y gestión de datos</p>
+          </div>
+          <button type="button" class="btn btn-secondary no-print" onclick="addRaciRow()">+ Agregar fila RACI</button>
+        </div>
+
+        <div class="raci-legend">
+          <span class="raci-pill"><span class="raci-code raci-R">R</span> <strong>Responsable:</strong> Ejecuta la tarea.</span>
+          <span class="raci-pill"><span class="raci-code raci-A">A</span> <strong>Aprobador:</strong> Responsable final / aprueba.</span>
+          <span class="raci-pill"><span class="raci-code raci-C">C</span> <strong>Consultado:</strong> Aporta criterio técnico o clínico.</span>
+          <span class="raci-pill"><span class="raci-code raci-I">I</span> <strong>Informado:</strong> Recibe reportes de avance.</span>
+        </div>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr id="raci-thead-row"></tr>
+            </thead>
+            <tbody id="raci-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- C. Controles de protección -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Controles de protección, privacidad y uso responsable de IA</h2>
+            <p class="card-subtitle">Marco preventivo de salvaguardas (no constituye auditoría ni certificación de cumplimiento legal)</p>
+          </div>
+        </div>
+
+        <div class="controls-grid" id="protection-controls-grid"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 5 — GESTIÓN Y SEGUIMIENTO DEL PROYECTO
+         ====================================================================== -->
+    <section id="panel-5" class="tab-panel">
+      <div class="context-guide">
+        <div>
+          <h3>¿Qué registrar aquí y por qué importa?</h3>
+          <p>Transforme el diseño técnico en un plan de trabajo ejecutable. Al modificar fechas, duraciones o estados en el planificador, el Diagrama de Gantt y los indicadores ejecutivos se actualizan en tiempo real.</p>
+        </div>
+      </div>
+
+      <!-- D. Panel de seguimiento del proyecto (KPIs) -->
+      <div class="kpi-grid" id="kpi-dashboard"></div>
+
+      <!-- A. Planificador de actividades -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Planificador de actividades por fases</h2>
+            <p class="card-subtitle">Edite fechas, duraciones o avance; las fechas de fin y el Gantt se recalculan automáticamente</p>
+          </div>
+          <button type="button" class="btn btn-primary no-print" onclick="openActivityModal()">+ Agregar actividad</button>
+        </div>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Actividad</th>
+                <th>Fase / Etapa</th>
+                <th>Responsable</th>
+                <th>Inicio</th>
+                <th>Duración (días)</th>
+                <th>Fin estimado</th>
+                <th>Dependencia</th>
+                <th>Prioridad</th>
+                <th>Estado</th>
+                <th>Avance</th>
+                <th class="no-print">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="activities-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- B. Diagrama de Gantt dinámico -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Diagrama de Gantt dinámico e hitos</h2>
+            <p class="card-subtitle">Cronograma visual sincronizado con el planificador de actividades y los hitos clave</p>
+          </div>
+          <div style="font-size:12px; color:var(--text-secondary);">
+            <span style="display:inline-block;width:12px;height:12px;background:#93c5fd;border:1px solid #2563eb;border-radius:2px;vertical-align:middle;"></span> En curso &nbsp;
+            <span style="display:inline-block;width:12px;height:12px;background:#6ee7b7;border:1px solid #059669;border-radius:2px;vertical-align:middle;"></span> Completada &nbsp;
+            <span style="display:inline-block;width:12px;height:12px;background:#e2e8f0;border:1px solid #64748b;border-radius:2px;vertical-align:middle;"></span> Pendiente &nbsp;
+            <span style="display:inline-block;width:10px;height:10px;background:#d97706;transform:rotate(45deg);vertical-align:middle;margin:0 3px;"></span> Hito
+          </div>
+        </div>
+
+        <div class="gantt-wrapper" id="gantt-container"></div>
+      </div>
+
+      <!-- C. Hitos y entregables -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Hitos y entregables de control</h2>
+            <p class="card-subtitle">Puntos de verificación clave para aprobar el avance entre fases del proyecto</p>
+          </div>
+          <button type="button" class="btn btn-secondary no-print" onclick="addMilestoneRow()">+ Agregar hito</button>
+        </div>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Hito / Entregable</th>
+                <th>Fecha objetivo</th>
+                <th>Responsable</th>
+                <th>Criterio de aceptación</th>
+                <th>Estado</th>
+                <th class="no-print">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="milestones-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA CON SALVAGUARDAS EDUCATIVAS -->
+  <footer class="app-footer">
+    <strong>Consideraciones metodológicas, educativas y de seguridad de la información:</strong>
+    <ul>
+      <li>El plan generado es una propuesta inicial de trabajo y no constituye un plan institucional aprobado.</li>
+      <li>Las puntuaciones de riesgo son orientativas y deben ser validadas por los comités técnicos y de seguridad de la información.</li>
+      <li>La anonimización o seudonimización reduce riesgos, pero no elimina automáticamente la posibilidad de reidentificación.</li>
+      <li>Las recomendaciones generadas mediante reglas locales requieren revisión profesional y validación clínica/jurídica.</li>
+      <li>Está estrictamente prohibido ingresar nombres reales de pacientes, historias clínicas reales o datos personales sensibles reales en este prototipo.</li>
+    </ul>
+  </footer>
+
+  <!-- ========================================================================
+       MODALES INTERACTIVOS
+       ======================================================================== -->
+
+  <!-- Modal: ¿Cómo utilizar esta herramienta? -->
+  <div class="modal-backdrop" id="modal-guide" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="card-title">¿Cómo utilizar Healthcare Project Builder?</h3>
+        <button type="button" class="modal-close" onclick="closeModal('modal-guide')">&times;</button>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:12px; font-size:13px; color:var(--text-secondary);">
+        <p><strong>Paso 1 — Defina el alcance (Pestaña 1):</strong> Revise el caso base de <em>Clínica Horizonte</em> o reemplácelo con los datos de su proyecto ficticio. El Acta de Inicio se actualiza automáticamente.</p>
+        <p><strong>Paso 2 — Inventaríe fuentes de datos (Pestaña 2):</strong> Registre los sistemas involucrados (HCE, laboratorio, facturación, etc.) e identifique si contienen identificadores directos, indirectos o variables no identificativas.</p>
+        <p><strong>Paso 3 — Mapee el flujo e interoperabilidad (Pestaña 3):</strong> Seleccione cada nodo del flujo para vincular los sistemas inventariados, documentar validaciones y evaluar brechas de interoperabilidad.</p>
+        <p><strong>Paso 4 — Gestione riesgos y controles (Pestaña 4):</strong> Valore los riesgos de privacidad y calidad, asigne responsabilidades en la matriz RACI y defina controles preventivos.</p>
+        <p><strong>Paso 5 — Planifique y monitoree (Pestaña 5):</strong> Ajuste fechas y duraciones en el planificador para visualizar automáticamente el Diagrama de Gantt, los hitos y los indicadores de avance.</p>
+        <p style="background:var(--primary-light); padding:10px; border-radius:6px; color:var(--primary-dark);">
+          <strong>Atajo inteligente:</strong> Use el botón <em>"Generar estructura inicial del proyecto"</em> en la cabecera para poblar sugerencias coherentes basadas en la información que haya registrado.
+        </p>
+      </div>
+      <div style="margin-top:18px; text-align:right;">
+        <button type="button" class="btn btn-primary" onclick="closeModal('modal-guide')">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Alcance y salvaguardas -->
+  <div class="modal-backdrop" id="modal-safety" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="card-title">Alcance educativo y salvaguardas de datos</h3>
+        <button type="button" class="modal-close" onclick="closeModal('modal-safety')">&times;</button>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px; font-size:13px; color:var(--text-secondary);">
+        <p>Este entorno funciona 100% de manera local en su navegador web. Ningún dato es enviado a servidores externos ni procesado por modelos externos.</p>
+        <ul style="padding-left:18px; display:flex; flex-direction:column; gap:6px;">
+          <li>No sustituye asesoría jurídica en protección de datos personales en salud ni auditorías de seguridad informática.</li>
+          <li>Los usuarios deben validar los requisitos normativos aplicables y políticas institucionales con los oficiales de privacidad y comités correspondientes.</li>
+          <li>Toda validación de modelos de IA en salud requiere supervisión humana calificada antes de cualquier uso asistencial u operativo.</li>
+        </ul>
+      </div>
+      <div style="margin-top:18px; text-align:right;">
+        <button type="button" class="btn btn-primary" onclick="closeModal('modal-safety')">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Agregar / Editar Fuente de Datos (Pestaña 2) -->
+  <div class="modal-backdrop" id="modal-inventory" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="card-title" id="modal-inv-title">Fuente de datos o sistema</h3>
+        <button type="button" class="modal-close" onclick="closeModal('modal-inventory')">&times;</button>
+      </div>
+      <form id="form-inventory" onsubmit="saveInventoryItem(event)">
+        <input type="hidden" id="inv-id" />
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="inv-source">Fuente de datos o sistema *</label>
+            <input type="text" id="inv-source" class="form-control" required placeholder="Ej. Historia Clínica Electrónica (HCE)" />
+          </div>
+          <div class="form-group">
+            <label for="inv-type">Tipo de información *</label>
+            <input type="text" id="inv-type" class="form-control" required placeholder="Ej. Clínica estructurada y notas evolutivas" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="inv-variables">Variables o datos relevantes *</label>
+          <input type="text" id="inv-variables" class="form-control" required placeholder="Ej. Diagnósticos CIE-10, edad, sexo, resultados clínicos" />
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="inv-area">Área responsable</label>
+            <input type="text" id="inv-area" class="form-control" placeholder="Ej. Dirección Médica / TI" />
+          </div>
+          <div class="form-group">
+            <label for="inv-purpose">Finalidad de uso</label>
+            <input type="text" id="inv-purpose" class="form-control" placeholder="Ej. Seguimiento clínico y analítica de calidad" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="inv-sensitivity">Sensibilidad de la información</label>
+            <select id="inv-sensitivity" class="form-control">
+              <option value="Datos sensibles de salud">Datos sensibles de salud</option>
+              <option value="Confidencial">Confidencial</option>
+              <option value="Interna">Interna</option>
+              <option value="Pública">Pública</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="inv-idclass">Clasificación de identificación</label>
+            <select id="inv-idclass" class="form-control">
+              <option value="Identificadores directos">Identificadores directos (Nombre, ID, teléfono)</option>
+              <option value="Identificadores indirectos">Identificadores indirectos (Fecha nac., código postal, fechas atención)</option>
+              <option value="Variables no identificativas">Variables no identificativas (Agregados, códigos internos sin cruce)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="inv-problems">Problemas identificados</label>
+          <input type="text" id="inv-problems" class="form-control" placeholder="Ej. Campos vacíos, duplicidad de registros" />
+        </div>
+        <div class="form-group">
+          <label for="inv-notes">Observaciones</label>
+          <input type="text" id="inv-notes" class="form-control" placeholder="Ej. Requiere seudonimización antes de análisis" />
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+          <button type="button" class="btn" onclick="closeModal('modal-inventory')">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar registro</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Agregar / Editar Riesgo (Pestaña 4) -->
+  <div class="modal-backdrop" id="modal-risk" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="card-title" id="modal-risk-title">Registrar riesgo</h3>
+        <button type="button" class="modal-close" onclick="closeModal('modal-risk')">&times;</button>
+      </div>
+      <form id="form-risk" onsubmit="saveRiskItem(event)">
+        <input type="hidden" id="risk-id" />
+        <div class="form-group">
+          <label for="risk-desc">Riesgo identificado *</label>
+          <input type="text" id="risk-desc" class="form-control" required placeholder="Ej. Uso de datos personales en herramientas externas de IA" />
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="risk-stage">Etapa del proceso</label>
+            <select id="risk-stage" class="form-control"></select>
+          </div>
+          <div class="form-group">
+            <label for="risk-type">Tipo de riesgo</label>
+            <select id="risk-type" class="form-control">
+              <option value="Privacidad y confidencialidad">Privacidad y confidencialidad</option>
+              <option value="Calidad e integridad de datos">Calidad e integridad de datos</option>
+              <option value="Seguridad de la información">Seguridad de la información</option>
+              <option value="Uso indebido / Gobernanza IA">Uso indebido / Gobernanza IA</option>
+              <option value="Interoperabilidad y continuidad">Interoperabilidad y continuidad</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="risk-prob">Probabilidad</label>
+            <select id="risk-prob" class="form-control">
+              <option value="Baja">Baja</option>
+              <option value="Media">Media</option>
+              <option value="Alta">Alta</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="risk-impact">Impacto</label>
+            <select id="risk-impact" class="form-control">
+              <option value="Bajo">Bajo</option>
+              <option value="Medio">Medio</option>
+              <option value="Alto">Alto</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="risk-control">Medida de control propuesta *</label>
+          <textarea id="risk-control" class="form-control" required placeholder="Ej. Prohibición de carga de datos identificables en herramientas públicas y protocolo de anonimización"></textarea>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="risk-owner">Responsable</label>
+            <input type="text" id="risk-owner" class="form-control" placeholder="Ej. Oficial de Privacidad / Líder TI" />
+          </div>
+          <div class="form-group">
+            <label for="risk-status">Estado</label>
+            <select id="risk-status" class="form-control">
+              <option value="Identificado">Identificado</option>
+              <option value="En mitigación">En mitigación</option>
+              <option value="Controlado">Controlado</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+          <button type="button" class="btn" onclick="closeModal('modal-risk')">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar riesgo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Agregar / Editar Actividad (Pestaña 5) -->
+  <div class="modal-backdrop" id="modal-activity" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="card-title" id="modal-act-title">Actividad del plan de proyecto</h3>
+        <button type="button" class="modal-close" onclick="closeModal('modal-activity')">&times;</button>
+      </div>
+      <form id="form-activity" onsubmit="saveActivityItem(event)">
+        <input type="hidden" id="act-id" />
+        <div class="form-group">
+          <label for="act-name">Nombre de la actividad *</label>
+          <input type="text" id="act-name" class="form-control" required />
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="act-phase">Fase del proyecto</label>
+            <select id="act-phase" class="form-control">
+              <option value="1. Diagnóstico y definición del alcance">1. Diagnóstico y definición del alcance</option>
+              <option value="2. Inventario de datos y sistemas">2. Inventario de datos y sistemas</option>
+              <option value="3. Evaluación de interoperabilidad">3. Evaluación de interoperabilidad</option>
+              <option value="4. Evaluación y preparación de datos">4. Evaluación y preparación de datos</option>
+              <option value="5. Anonimización y protección">5. Anonimización y protección</option>
+              <option value="6. Implementación de controles">6. Implementación de controles</option>
+              <option value="7. Pruebas y validación">7. Pruebas y validación</option>
+              <option value="8. Puesta en marcha">8. Puesta en marcha</option>
+              <option value="9. Seguimiento y mejora">9. Seguimiento y mejora</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="act-owner">Responsable</label>
+            <input type="text" id="act-owner" class="form-control" required />
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="form-group">
+            <label for="act-start">Fecha de inicio *</label>
+            <input type="date" id="act-start" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label for="act-duration">Duración (días) *</label>
+            <input type="number" id="act-duration" class="form-control" min="1" max="365" required />
+          </div>
+          <div class="form-group">
+            <label for="act-priority">Prioridad</label>
+            <select id="act-priority" class="form-control">
+              <option value="Alta">Alta</option>
+              <option value="Media">Media</option>
+              <option value="Baja">Baja</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="form-group">
+            <label for="act-dep">Dependencia</label>
+            <select id="act-dep" class="form-control"></select>
+          </div>
+          <div class="form-group">
+            <label for="act-status">Estado</label>
+            <select id="act-status" class="form-control" onchange="syncActivityProgressWithStatus()">
+              <option value="Pendiente">Pendiente</option>
+              <option value="En curso">En curso</option>
+              <option value="Completada">Completada</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="act-progress">Avance (%)</label>
+            <input type="number" id="act-progress" class="form-control" min="0" max="100" required />
+          </div>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+          <button type="button" class="btn" onclick="closeModal('modal-activity')">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar actividad</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- CONTENEDOR DE NOTIFICACIONES TOAST -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- ========================================================================
+       LÓGICA DE APLICACIÓN EN VANILLA JAVASCRIPT
+       ======================================================================== -->
+  <script>
+    const STORAGE_KEY = "healthcare_project_builder_horizonte_v1";
+
+    /* ------------------------------------------------------------------------
+       1. ESTADO INICIAL DEMOSTRATIVO: CLÍNICA HORIZONTE (DATOS 100% FICTICIOS)
+       ------------------------------------------------------------------------ */
+    function getDefaultDemoState() {
+      return {
+        summary: {
+          name: "Clínica Horizonte — Proyecto de fortalecimiento de la gestión de datos clínicos",
+          institution: "Clínica Horizonte · Subdirección de Calidad, Analítica y Transformación Digital",
+          owner: "Dra. Camila Restrepo (Líder de Gestión de Información Clínica)",
+          duration: "12 semanas (3 meses)",
+          problem: "La información clínica y administrativa se encuentra fragmentada entre múltiples sistemas asistenciales y administrativos. Persisten transferencias manuales en hojas de cálculo, registros duplicados e incompletos que afectan la confiabilidad de los reportes y conjuntos de datos que conservan identificadores directos sin protocolos homogéneos de anonimización.",
+          justification: "Fortalecer la gobernanza, calidad, interoperabilidad y protección de los datos de salud permite reducir reprocesos operativos, minimizar riesgos de exposición de información sensible y disponer de datos confiables para indicadores asistenciales y futuros modelos de apoyo a decisiones.",
+          generalObj: "Diseñar e implementar un marco integrado de gestión de datos en salud en Clínica Horizonte que asegure la calidad, interoperabilidad, privacidad y uso responsable de la información para apoyar la toma de decisiones clínicas y operativas.",
+          specificObj: "1. Inventariar las fuentes de datos clínicas y administrativas clasificando su sensibilidad e identificabilidad.\n2. Mapear el flujo de datos extremo a extremo e identificar brechas de interoperabilidad y transferencias manuales.\n3. Establecer controles de calidad, anonimización y gestión de riesgos a lo largo del ciclo de vida del dato.\n4. Ejecutar un plan de implementación por fases con métricas de seguimiento e hitos verificables.",
+          scope: "Incluye los procesos de admisión, consulta externa, laboratorio clínico, facturación y generación de reportes gerenciales en Clínica Horizonte. Excluye el reemplazo completo del software core de Historia Clínica Electrónica.",
+          areas: "Dirección Médica, Enfermería, Laboratorio Clínico, Admisiones y Citas, Facturación y Autorizaciones, Tecnología de la Información (TI), Oficialía de Privacidad y Calidad.",
+          beneficiaries: "Equipos asistenciales, analistas de calidad clínica, gerencia operativa y, de forma indirecta, los pacientes atendidos mediante procesos más seguros y oportunos.",
+          outcomes: "Inventario maestro de datos clasificado; mapa de flujo e interoperabilidad validado; protocolo institucional de anonimización y control de accesos; tablero de indicadores operativos con datos depurados."
+        },
+        charter: {
+          purpose: "Estructurar y estandarizar la gestión, calidad, interoperabilidad y privacidad de los datos clínicos en Clínica Horizonte para habilitar decisiones basadas en información confiable y segura.",
+          scope: "Abarca las fuentes de datos de HCE, citas, laboratorio, facturación y autorizaciones durante un piloto de 12 semanas.",
+          outcomes: "Catálogo de datos clasificado, flujo validado sin transferencias manuales críticas, matriz de riesgos con controles activos y cronograma ejecutado.",
+          stakeholders: "Patrocinador: Gerencia General | Líder: Dra. Camila Restrepo | Ejecutores: TI, Calidad Clínica, Laboratorio, Admisiones y Privacidad.",
+          assumptions: "Disponibilidad de referentes funcionales por área; uso estricto de datos ficticios o anonimizados en entornos de prueba; validación previa de políticas institucionales."
+        },
+        inventory: [
+          {
+            id: "inv-1",
+            source: "Historia Clínica Electrónica (HCE)",
+            type: "Datos clínicos estructurados y texto libre",
+            variables: "ID ficticio paciente, edad, sexo, diagnósticos CIE-10, signos vitales, alergias, evolución médica",
+            area: "Dirección Médica",
+            purpose: "Continuidad de la atención y analítica de calidad clínica",
+            sensitivity: "Datos sensibles de salud",
+            idClass: "Identificadores directos",
+            problems: "Notas en texto libre sin codificar y variabilidad en el registro de diagnósticos secundarios",
+            notes: "Fuente primaria crítica; requiere seudonimización previa a cualquier análisis"
+          },
+          {
+            id: "inv-2",
+            source: "Sistema de Citas y Admisiones",
+            type: "Datos demográficos y agenda asistencial",
+            variables: "Nombre ficticio, documento ficticio, teléfono, fecha/hora cita, especialidad, estado asistencia",
+            area: "Admisiones y Atención al Usuario",
+            purpose: "Gestión de oportunidad de atención e indicadores de inasistencia",
+            sensitivity: "Confidencial",
+            idClass: "Identificadores directos",
+            problems: "Duplicidad de registros de pacientes por errores de digitación en el documento",
+            notes: "Contiene identificadores directos que deben separarse de los datos clínicos"
+          },
+          {
+            id: "inv-3",
+            source: "Sistema de Información de Laboratorio (LIS)",
+            type: "Resultados diagnósticos cuantitativos",
+            variables: "Código orden, código prueba LOINC/interno, resultado numérico, unidades, fecha toma, validación",
+            area: "Laboratorio Clínico",
+            purpose: "Apoyo diagnóstico y seguimiento de pacientes crónicos",
+            sensitivity: "Datos sensibles de salud",
+            idClass: "Identificadores indirectos",
+            problems: "Exportación manual en archivos planos hacia reportes mensuales de calidad",
+            notes: "Necesita validación de rangos biológicos y enlace consistente con HCE"
+          },
+          {
+            id: "inv-4",
+            source: "Sistema de Facturación Hospitalaria",
+            type: "Datos económico-administrativos de atención",
+            variables: "Número factura, códigos procedimientos CUPS, aseguradora ficticia, fechas ingreso/egreso, valor",
+            area: "Facturación y Cartera",
+            purpose: "Liquidación de servicios y análisis de costos por grupo diagnóstico",
+            sensitivity: "Confidencial",
+            idClass: "Identificadores indirectos",
+            problems: "Desfase temporal entre el cierre clínico y la codificación final de facturación",
+            notes: "Útil para análisis operativo una vez conciliado con egresos de HCE"
+          },
+          {
+            id: "inv-5",
+            source: "Gestión de Autorizaciones",
+            type: "Trámites administrativos con aseguradores",
+            variables: "Número solicitud, código servicio autorizado, fecha solicitud, fecha respuesta, estado",
+            area: "Referencia y Autorizaciones",
+            purpose: "Monitoreo de tiempos de respuesta y barreras administrativas",
+            sensitivity: "Interna",
+            idClass: "Identificadores indirectos",
+            problems: "Registro parcial en hojas de cálculo locales sin trazabilidad centralizada",
+            notes: "Alta prioridad para automatizar captura estructurada"
+          },
+          {
+            id: "inv-6",
+            source: "Registros Administrativos y Censo",
+            type: "Indicadores agregados de capacidad instalada",
+            variables: "Servicio hospitalario, camas disponibles, giro cama, estancia promedio, turno",
+            area: "Operaciones y Estadística",
+            purpose: "Planeación operativa y tableros gerenciales",
+            sensitivity: "Interna",
+            idClass: "Variables no identificativas",
+            problems: "Consolidación tardía al cierre de cada semana",
+            notes: "Bajo riesgo de reidentificación al manejarse de forma agregada"
+          }
+        ],
+        selectedStageId: "stg-1",
+        flowStages: [
+          {
+            id: "stg-1",
+            name: "Captura de información",
+            system: "Sistema de Citas y Admisiones",
+            input: "Datos básicos suministrados en admisión ficticia y motivo de consulta",
+            output: "Episodio de atención abierto con identificador temporal de encuentro",
+            owner: "Coordinación de Admisiones",
+            validations: "Verificación de unicidad de documento ficticio y campos obligatorios completos",
+            risks: "Creación de historias duplicadas por error de captura inicial"
+          },
+          {
+            id: "stg-2",
+            name: "Registro en la historia clínica electrónica",
+            system: "Historia Clínica Electrónica (HCE)",
+            input: "Episodio abierto, antecedentes y evaluación clínica del profesional",
+            output: "Registro clínico estructurado (CIE-10, signos vitales, órdenes médicas)",
+            owner: "Dirección Médica / Enfermería",
+            validations: "Completitud de diagnóstico principal, alertas de rangos fisiológicos",
+            risks: "Acceso no autorizado a historias clínicas o registros incompletos"
+          },
+          {
+            id: "stg-3",
+            name: "Intercambio de información entre sistemas",
+            system: "Sistema de Información de Laboratorio (LIS)",
+            input: "Órdenes médicas generadas desde HCE y solicitudes de facturación",
+            output: "Resultados de laboratorio y cargos asociados vinculados al episodio",
+            owner: "Ingeniería de Interoperabilidad / TI",
+            validations: "Conciliación de identificador de episodio y confirmación de recepción",
+            risks: "Intercambio de información sin validación o transferencias manuales en Excel"
+          },
+          {
+            id: "stg-4",
+            name: "Validación y control de calidad",
+            system: "Registros Administrativos y Censo",
+            input: "Extractos consolidados de HCE, Laboratorio y Facturación",
+            output: "Conjunto de datos depurado con reporte de inconsistencias corregidas",
+            owner: "Analista de Calidad de Datos",
+            validations: "Detección de duplicados, valores atípicos, coherencia de fechas y completitud",
+            risks: "Duplicidad o inconsistencia de registros que distorsionan indicadores"
+          },
+          {
+            id: "stg-5",
+            name: "Anonimización o transformación de datos",
+            system: "Historia Clínica Electrónica (HCE)",
+            input: "Conjunto de datos depurado con identificadores directos e indirectos",
+            output: "Dataset seudonimizado/anonimizado con llaves separadas bajo custodia",
+            owner: "Oficial de Privacidad y Arquitecto de Datos",
+            validations: "Eliminación de identificadores directos y generalización de variables cuasi-identificadoras",
+            risks: "Reidentificación de pacientes por combinación de variables indirectas"
+          },
+          {
+            id: "stg-6",
+            name: "Análisis de información",
+            system: "Registros Administrativos y Censo",
+            input: "Dataset anonimizado y diccionario de variables aprobado",
+            output: "Métricas de calidad asistencial, tendencias operativas y modelos descriptivos",
+            owner: "Equipo de Analítica en Salud",
+            validations: "Revisión metodológica y verificación de uso acorde a la finalidad autorizada",
+            risks: "Uso de datos personales en herramientas externas de IA o fuera de finalidad"
+          },
+          {
+            id: "stg-7",
+            name: "Generación de reportes y toma de decisiones",
+            system: "Registros Administrativos y Censo",
+            input: "Resultados analíticos validados por referentes clínicos",
+            output: "Tableros gerenciales y planes de mejora operativa",
+            owner: "Subdirección de Calidad y Gerencia",
+            validations: "Validación humana de hallazgos antes de adoptar decisiones clínicas u operativas",
+            risks: "Interpretación errónea de reportes sin contexto clínico"
+          }
+        ],
+        interoperability: {
+          questions: [
+            { id: "iq-1", q: "¿Los sistemas pueden intercambiar información de forma automatizada?", status: "Parcial", notes: "HCE y Laboratorio comparten órdenes básicas, pero Facturación y Autorizaciones requieren cruces semimanuales." },
+            { id: "iq-2", q: "¿Se utilizan formatos o estructuras compatibles (estándares)?", status: "Parcial", notes: "Se emplea CIE-10 en diagnósticos, pero persisten catálogos internos no estandarizados en laboratorio y farmacia." },
+            { id: "iq-3", q: "¿Existen identificadores consistentes entre todos los sistemas?", status: "No", notes: "El ID de episodio de admisiones no siempre coincide con el número de orden de laboratorio." },
+            { id: "iq-4", q: "¿Se presentan registros duplicados de pacientes o atenciones?", status: "Sí", notes: "Se estima un 4% de duplicidad en admisiones por errores tipográficos en documentos ficticios." },
+            { id: "iq-5", q: "¿Hay procesos manuales de transferencia (CSV/Excel por correo)?", status: "Sí", notes: "El consolidado mensual de calidad se arma exportando manualmente archivos desde tres sistemas." },
+            { id: "iq-6", q: "¿Cómo se verifica que la información recibida sea correcta y completa?", status: "Parcial", notes: "Solo existen conteos totales de registros al cierre de mes, sin validación automática fila a fila." }
+          ],
+          summaryNotes: "La conectividad de red existe entre los servidores locales de Clínica Horizonte, pero la interoperabilidad semántica y sintáctica es limitada. Se requiere normalizar el identificador único de episodio y reemplazar las exportaciones manuales por reglas de validación automatizadas."
+        },
+        risks: [
+          {
+            id: "rsk-1",
+            description: "Acceso no autorizado a historias clínicas por perfiles excesivamente permisivos",
+            stage: "Registro en la historia clínica electrónica",
+            type: "Privacidad y confidencialidad",
+            prob: "Media",
+            impact: "Alto",
+            control: "Implementar control de acceso basado en roles (RBAC), principio de mínimo privilegio y auditoría de logs.",
+            owner: "Seguridad de la Información / TI",
+            status: "En mitigación"
+          },
+          {
+            id: "rsk-2",
+            description: "Uso de datos personales en herramientas externas de IA sin autorización",
+            stage: "Análisis de información",
+            type: "Uso indebido / Gobernanza IA",
+            prob: "Alta",
+            impact: "Alto",
+            control: "Política explícita de prohibición de carga de datos identificables en servicios externos y bloqueo técnico perimetral.",
+            owner: "Oficial de Privacidad",
+            status: "Identificado"
+          },
+          {
+            id: "rsk-3",
+            description: "Duplicidad o inconsistencia de registros entre Admisiones y Laboratorio",
+            stage: "Validación y control de calidad",
+            type: "Calidad e integridad de datos",
+            prob: "Alta",
+            impact: "Medio",
+            control: "Reglas de validación en captura y algoritmo de conciliación maestra de pacientes.",
+            owner: "Analista de Calidad de Datos",
+            status: "En mitigación"
+          },
+          {
+            id: "rsk-4",
+            description: "Reidentificación de pacientes mediante cruce de fecha de atención, edad y diagnóstico poco frecuente",
+            stage: "Anonimización o transformación de datos",
+            type: "Privacidad y confidencialidad",
+            prob: "Media",
+            impact: "Alto",
+            control: "Aplicar generalización de fechas (mes/año), agrupación de rangos etarios y supresión de celdas pequeñas.",
+            owner: "Arquitecto de Datos / Privacidad",
+            status: "Identificado"
+          },
+          {
+            id: "rsk-5",
+            description: "Pérdida o exposición de información durante transferencias manuales en hojas de cálculo",
+            stage: "Intercambio de información entre sistemas",
+            type: "Seguridad de la información",
+            prob: "Media",
+            impact: "Alto",
+            control: "Eliminar envío por correo electrónico y habilitar repositorio interno cifrado con acceso restringido.",
+            owner: "Ingeniería de Interoperabilidad / TI",
+            status: "Identificado"
+          },
+          {
+            id: "rsk-6",
+            description: "Intercambio de información sin validación de integridad ni acuse de recibo",
+            stage: "Intercambio de información entre sistemas",
+            type: "Interoperabilidad y continuidad",
+            prob: "Media",
+            impact: "Medio",
+            control: "Implementar checksums, validación de esquemas obligatorios y bitácora de errores de transmisión.",
+            owner: "Ingeniería de Interoperabilidad / TI",
+            status: "En mitigación"
+          },
+          {
+            id: "rsk-7",
+            description: "Uso de datos clínicos para una finalidad diferente a la autorizada inicialmente",
+            stage: "Análisis de información",
+            type: "Uso indebido / Gobernanza IA",
+            prob: "Baja",
+            impact: "Alto",
+            control: "Registro formal de finalidad por cada extracción y aprobación previa del comité de gobernanza.",
+            owner: "Líder de Gestión de Información",
+            status: "Controlado"
+          }
+        ],
+        raci: {
+          roles: ["Líder Proyecto", "Dirección Médica", "TI / Interop.", "Calidad Datos", "Oficial Privacidad"],
+          rows: [
+            { id: "raci-1", activity: "Definición de alcance y aprobación del acta", assignments: ["R", "A", "C", "C", "I"] },
+            { id: "raci-2", activity: "Inventario y clasificación de fuentes de datos", assignments: ["A", "C", "R", "R", "C"] },
+            { id: "raci-3", activity: "Diseño de reglas de interoperabilidad y validación", assignments: ["I", "C", "R", "A", "I"] },
+            { id: "raci-4", activity: "Protocolo de anonimización y control de accesos", assignments: ["I", "C", "C", "C", "A"] },
+            { id: "raci-5", activity: "Validación clínica de reportes e indicadores", assignments: ["I", "A", "I", "R", "I"] }
+          ]
+        },
+        protectionControls: [
+          { id: "ctrl-1", title: "Gestión de accesos", desc: "Control basado en roles (RBAC), autenticación robusta y revisión periódica de permisos.", status: "En implementación", notes: "Perfiles diferenciados para personal asistencial, administrativo y analítico." },
+          { id: "ctrl-2", title: "Autorizaciones y finalidades de uso", desc: "Vinculación de cada conjunto de datos a una finalidad clínica u operativa documentada.", status: "Implementado", notes: "Formato interno de solicitud de datos aprobado por Calidad y Privacidad." },
+          { id: "ctrl-3", title: "Protección en almacenamiento y transmisión", desc: "Cifrado en tránsito y en reposo, eliminación de archivos temporales en equipos locales.", status: "En implementación", notes: "Migración de carpetas compartidas hacia servidor seguro institucional." },
+          { id: "ctrl-4", title: "Anonimización o seudonimización", desc: "Separación de identificadores directos y generalización de cuasi-identificadores antes del análisis.", status: "Planificado", notes: "Se definirá tabla de correspondencia bajo custodia exclusiva del Oficial de Privacidad." },
+          { id: "ctrl-5", title: "Trazabilidad y auditoría", desc: "Registro inalterable de quién consulta, exporta o modifica conjuntos de datos sensibles.", status: "En implementación", notes: "Activación de bitácoras en HCE y repositorio analítico." },
+          { id: "ctrl-6", title: "Gestión de incidentes", desc: "Procedimiento de detección, contención, notificación y análisis de incidentes de datos.", status: "Planificado", notes: "Simulacro de respuesta programado para la semana 10." },
+          { id: "ctrl-7", title: "Validación humana de resultados de IA", desc: "Supervisión obligatoria por profesionales de salud antes de aplicar modelos o alertas.", status: "Implementado", notes: "Ninguna salida analítica se ejecuta automáticamente sin revisión clínica." }
+        ],
+        activities: [
+          { id: "act-1", name: "Levantamiento de requerimientos y firma de acta de inicio", phase: "1. Diagnóstico y definición del alcance", owner: "Dra. Camila Restrepo", start: "2026-03-02", duration: 7, dep: "", priority: "Alta", status: "Completada", progress: 100 },
+          { id: "act-2", name: "Inventario maestro y clasificación de sensibilidad de datos", phase: "2. Inventario de datos y sistemas", owner: "Calidad de Datos", start: "2026-03-09", duration: 10, dep: "act-1", priority: "Alta", status: "Completada", progress: 100 },
+          { id: "act-3", name: "Diagnóstico de brechas de interoperabilidad HCE-LIS-Facturación", phase: "3. Evaluación de interoperabilidad", owner: "Ingeniería TI", start: "2026-03-19", duration: 10, dep: "act-2", priority: "Alta", status: "En curso", progress: 65 },
+          { id: "act-4", name: "Reglas de depuración, deduplicación y diccionarios de datos", phase: "4. Evaluación y preparación de datos", owner: "Calidad de Datos", start: "2026-03-30", duration: 12, dep: "act-3", priority: "Alta", status: "En curso", progress: 40 },
+          { id: "act-5", name: "Diseño e implementación de pipeline de seudonimización", phase: "5. Anonimización y protección", owner: "Oficial de Privacidad", start: "2026-04-11", duration: 10, dep: "act-4", priority: "Alta", status: "Pendiente", progress: 0 },
+          { id: "act-6", name: "Configuración de roles RBAC, trazabilidad y cifrado", phase: "6. Implementación de controles", owner: "Seguridad TI", start: "2026-04-21", duration: 10, dep: "act-5", priority: "Alta", status: "Pendiente", progress: 0 },
+          { id: "act-7", name: "Pruebas integrales de calidad y evaluación de reidentificación", phase: "7. Pruebas y validación", owner: "Calidad y Privacidad", start: "2026-05-01", duration: 8, dep: "act-6", priority: "Media", status: "Pendiente", progress: 0 },
+          { id: "act-8", name: "Despliegue de tableros operativos y capacitación a equipos", phase: "8. Puesta en marcha", owner: "Dra. Camila Restrepo", start: "2026-05-09", duration: 7, dep: "act-7", priority: "Media", status: "Pendiente", progress: 0 },
+          { id: "act-9", name: "Auditoría post-implementación y plan de mejora continua", phase: "9. Seguimiento y mejora", owner: "Comité de Gobernanza", start: "2026-05-16", duration: 7, dep: "act-8", priority: "Baja", status: "Pendiente", progress: 0 }
+        ],
+        milestones: [
+          { id: "ms-1", name: "Proyecto definido y aprobado (Acta firmada)", date: "2026-03-08", owner: "Gerencia y Líder", criteria: "Acta de inicio suscrita con alcance y responsables", status: "Cumplido" },
+          { id: "ms-2", name: "Inventario de datos completado", date: "2026-03-18", owner: "Calidad de Datos", criteria: "100% de sistemas fuente clasificados por sensibilidad e ID", status: "Cumplido" },
+          { id: "ms-3", name: "Flujo de información e interoperabilidad documentado", date: "2026-03-29", owner: "Ingeniería TI", criteria: "Diagrama extremo a extremo y matriz de brechas aprobados", status: "Pendiente" },
+          { id: "ms-4", name: "Evaluación de calidad y reglas de limpieza realizadas", date: "2026-04-10", owner: "Calidad de Datos", criteria: "Tasa de duplicidad reducida debajo del 0.5% en piloto", status: "Pendiente" },
+          { id: "ms-5", name: "Estrategia de anonimización definida y probada", date: "2026-04-20", owner: "Oficial de Privacidad", criteria: "Protocolo técnico validado sin identificadores directos", status: "Pendiente" },
+          { id: "ms-6", name: "Controles de privacidad y accesos documentados", date: "2026-04-30", owner: "Seguridad TI", criteria: "Matriz RBAC y bitácoras de auditoría activas", status: "Pendiente" },
+          { id: "ms-7", name: "Plan de implementación validado y en operación", date: "2026-05-22", owner: "Dra. Camila Restrepo", criteria: "Tableros operativos validados por Dirección Médica", status: "Pendiente" }
+        ]
+      };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.summary && parsed.inventory && parsed.activities) {
+            return parsed;
+          }
+        }
+      } catch (e) {
+        console.warn("No se pudo leer localStorage:", e);
+      }
+      return getDefaultDemoState();
+    }
+
+    function saveToLocalStorage(showFeedback = false) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        if (showFeedback) {
+          showToast("Proyecto guardado localmente en el navegador.");
+        }
+      } catch (e) {
+        if (showFeedback) {
+          showToast("No fue posible guardar en el almacenamiento local del navegador.");
+        }
+      }
+      updateGlobalCompletionProgress();
+    }
+
+    /* ------------------------------------------------------------------------
+       2. NAVEGACIÓN, MODALES Y NOTIFICACIONES
+       ------------------------------------------------------------------------ */
+    function switchTab(tabNumber) {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const isTarget = Number(btn.dataset.tab) === tabNumber;
+        btn.classList.toggle("active", isTarget);
+        btn.setAttribute("aria-selected", isTarget ? "true" : "false");
+      });
+      document.querySelectorAll(".tab-panel").forEach(panel => {
+        panel.classList.toggle("active", panel.id === `panel-${tabNumber}`);
+      });
+
+      // Refrescar vistas dependientes al cambiar de pestaña
+      if (tabNumber === 3) {
+        renderFlowDiagram();
+        renderStageEditor();
+        renderInteroperabilityTable();
+      } else if (tabNumber === 4) {
+        renderRisksTable();
+        renderRaciMatrix();
+        renderProtectionControls();
+      } else if (tabNumber === 5) {
+        renderProjectManagementTab();
+      }
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function showToast(message) {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      toast.className = "toast";
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transition = "opacity 0.3s";
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function escapeHTML(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /* ------------------------------------------------------------------------
+       3. PESTAÑA 1: RESUMEN DEL PROYECTO Y ACTA DE INICIO
+       ------------------------------------------------------------------------ */
+    function renderSummaryTab() {
+      const s = state.summary;
+      const c = state.charter;
+
+      document.getElementById("p-name").value = s.name || "";
+      document.getElementById("p-institution").value = s.institution || "";
+      document.getElementById("p-owner").value = s.owner || "";
+      document.getElementById("p-duration").value = s.duration || "";
+      document.getElementById("p-problem").value = s.problem || "";
+      document.getElementById("p-justification").value = s.justification || "";
+      document.getElementById("p-general-obj").value = s.generalObj || "";
+      document.getElementById("p-specific-obj").value = s.specificObj || "";
+      document.getElementById("p-scope").value = s.scope || "";
+      document.getElementById("p-areas").value = s.areas || "";
+      document.getElementById("p-beneficiaries").value = s.beneficiaries || "";
+      document.getElementById("p-outcomes").value = s.outcomes || "";
+
+      document.getElementById("c-purpose").value = c.purpose || "";
+      document.getElementById("c-scope").value = c.scope || "";
+      document.getElementById("c-outcomes").value = c.outcomes || "";
+      document.getElementById("c-stakeholders").value = c.stakeholders || "";
+      document.getElementById("c-assumptions").value = c.assumptions || "";
+
+      updateExecutiveCard();
+    }
+
+    function updateSummaryField(field, value) {
+      state.summary[field] = value;
+      updateExecutiveCard();
+      saveToLocalStorage(false);
+    }
+
+    function updateCharterField(field, value) {
+      state.charter[field] = value;
+      saveToLocalStorage(false);
+    }
+
+    function updateExecutiveCard() {
+      const s = state.summary;
+      document.getElementById("exec-title-display").textContent = s.name || "Proyecto sin título";
+      document.getElementById("exec-inst-display").textContent = `${s.institution || "Institución no definida"} · Líder: ${s.owner || "Sin asignar"}`;
+      document.getElementById("exec-dur-display").textContent = s.duration || "Por definir";
+      document.getElementById("exec-prob-display").textContent = s.problem || "Sin descripción del problema.";
+      document.getElementById("exec-obj-display").textContent = s.generalObj || "Sin objetivo general.";
+      document.getElementById("exec-areas-display").textContent = `Áreas: ${s.areas || "—"} | Beneficiarios: ${s.beneficiaries || "—"}`;
+    }
+
+    function syncCharterFromSummary() {
+      const s = state.summary;
+      state.charter.purpose = s.generalObj;
+      state.charter.scope = s.scope;
+      state.charter.outcomes = s.outcomes;
+      state.charter.stakeholders = `Responsable: ${s.owner}. Áreas involucradas: ${s.areas}`;
+      renderSummaryTab();
+      saveToLocalStorage(false);
+      showToast("Acta de inicio sincronizada con la definición del proyecto.");
+    }
+
+    /* ------------------------------------------------------------------------
+       4. PESTAÑA 2: INVENTARIO DE DATOS Y SISTEMAS
+       ------------------------------------------------------------------------ */
+    function renderInventoryTable() {
+      const tbody = document.getElementById("inventory-tbody");
+      const filter = document.getElementById("filter-id-class").value;
+      const items = state.inventory.filter(item => filter === "ALL" || item.idClass === filter);
+
+      if (items.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; color:var(--text-muted); padding:20px;">No hay fuentes de datos que coincidan con el filtro seleccionado.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = items.map(item => {
+        const sensClass = item.sensitivity.includes("salud") ? "badge-sens-salud"
+          : item.sensitivity === "Confidencial" ? "badge-sens-confidencial"
+          : item.sensitivity === "Interna" ? "badge-sens-interna" : "badge-sens-publica";
+
+        const idBadgeClass = item.idClass === "Identificadores directos" ? "badge-id-directo"
+          : item.idClass === "Identificadores indirectos" ? "badge-id-indirecto" : "badge-id-noid";
+
+        return `
+          <tr>
+            <td><strong>${escapeHTML(item.source)}</strong></td>
+            <td>${escapeHTML(item.type)}</td>
+            <td>${escapeHTML(item.variables)}</td>
+            <td>${escapeHTML(item.area)}</td>
+            <td>${escapeHTML(item.purpose)}</td>
+            <td><span class="badge ${sensClass}">${escapeHTML(item.sensitivity)}</span></td>
+            <td><span class="badge ${idBadgeClass}">${escapeHTML(item.idClass)}</span></td>
+            <td>${escapeHTML(item.problems)}</td>
+            <td>${escapeHTML(item.notes)}</td>
+            <td class="no-print" style="white-space:nowrap;">
+              <button type="button" class="btn btn-sm" onclick="openInventoryModal('${item.id}')">Editar</button>
+              <button type="button" class="btn btn-sm btn-danger" onclick="deleteInventoryItem('${item.id}')">Eliminar</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function openInventoryModal(id = null) {
+      const form = document.getElementById("form-inventory");
+      form.reset();
+      if (id) {
+        const item = state.inventory.find(x => x.id === id);
+        if (!item) return;
+        document.getElementById("modal-inv-title").textContent = "Editar fuente de datos";
+        document.getElementById("inv-id").value = item.id;
+        document.getElementById("inv-source").value = item.source;
+        document.getElementById("inv-type").value = item.type;
+        document.getElementById("inv-variables").value = item.variables;
+        document.getElementById("inv-area").value = item.area;
+        document.getElementById("inv-purpose").value = item.purpose;
+        document.getElementById("inv-sensitivity").value = item.sensitivity;
+        document.getElementById("inv-idclass").value = item.idClass;
+        document.getElementById("inv-problems").value = item.problems;
+        document.getElementById("inv-notes").value = item.notes;
+      } else {
+        document.getElementById("modal-inv-title").textContent = "Agregar fuente de datos o sistema";
+        document.getElementById("inv-id").value = "";
+      }
+      openModal("modal-inventory");
+    }
+
+    function saveInventoryItem(event) {
+      event.preventDefault();
+      const id = document.getElementById("inv-id").value;
+      const record = {
+        id: id || "inv-" + Date.now(),
+        source: document.getElementById("inv-source").value.trim(),
+        type: document.getElementById("inv-type").value.trim(),
+        variables: document.getElementById("inv-variables").value.trim(),
+        area: document.getElementById("inv-area").value.trim(),
+        purpose: document.getElementById("inv-purpose").value.trim(),
+        sensitivity: document.getElementById("inv-sensitivity").value,
+        idClass: document.getElementById("inv-idclass").value,
+        problems: document.getElementById("inv-problems").value.trim(),
+        notes: document.getElementById("inv-notes").value.trim()
+      };
+
+      if (id) {
+        const idx = state.inventory.findIndex(x => x.id === id);
+        if (idx !== -1) state.inventory[idx] = record;
+        showToast("Fuente de datos actualizada.");
+      } else {
+        state.inventory.push(record);
+        showToast("Nueva fuente de datos agregada al inventario.");
+      }
+
+      closeModal("modal-inventory");
+      renderInventoryTable();
+      saveToLocalStorage(false);
+    }
+
+    function deleteInventoryItem(id) {
+      state.inventory = state.inventory.filter(x => x.id !== id);
+      renderInventoryTable();
+      saveToLocalStorage(false);
+      showToast("Registro eliminado del inventario.");
+    }
+
+    /* ------------------------------------------------------------------------
+       5. PESTAÑA 3: FLUJO DE DATOS E INTEROPERABILIDAD
+       ------------------------------------------------------------------------ */
+    function renderFlowDiagram() {
+      const track = document.getElementById("flow-nodes-track");
+      if (!state.flowStages.some(s => s.id === state.selectedStageId) && state.flowStages.length > 0) {
+        state.selectedStageId = state.flowStages[0].id;
+      }
+
+      track.innerHTML = state.flowStages.map((stage, idx) => {
+        const isSelected = stage.id === state.selectedStageId;
+        const arrowHTML = idx < state.flowStages.length - 1
+          ? `<div class="flow-arrow" aria-hidden="true">
+               <svg width="26" height="24" viewBox="0 0 26 24" fill="none">
+                 <path d="M2 12H22M22 12L15 5M22 12L15 19" stroke="#0f4c81" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+               </svg>
+             </div>`
+          : "";
+
+        return `
+          <div class="flow-node ${isSelected ? "selected" : ""}" onclick="selectFlowStage('${stage.id}')">
+            <div>
+              <span class="flow-step-num">Etapa ${idx + 1}</span>
+              <div class="flow-node-title">${escapeHTML(stage.name)}</div>
+              <div class="flow-node-sys">${escapeHTML(stage.system || "Sistema por asignar")}</div>
+            </div>
+            <div class="flow-node-meta">
+              <strong>Resp:</strong> ${escapeHTML(stage.owner || "—")}
+            </div>
+          </div>
+          ${arrowHTML}
+        `;
+      }).join("");
+    }
+
+    function selectFlowStage(stageId) {
+      state.selectedStageId = stageId;
+      renderFlowDiagram();
+      renderStageEditor();
+    }
+
+    function renderStageEditor() {
+      const panel = document.getElementById("stage-editor-panel");
+      const stage = state.flowStages.find(s => s.id === state.selectedStageId);
+      const stageIdx = state.flowStages.findIndex(s => s.id === state.selectedStageId);
+
+      if (!stage) {
+        panel.innerHTML = `<p style="color:var(--text-muted);">Seleccione o agregue una etapa para configurar el flujo de datos.</p>`;
+        return;
+      }
+
+      // Opciones integradas desde Pestaña 2 (Inventario de datos)
+      const systemOptions = state.inventory.map(inv =>
+        `<option value="${escapeHTML(inv.source)}" ${stage.system === inv.source ? "selected" : ""}>${escapeHTML(inv.source)}</option>`
+      ).join("");
+
+      const customOption = stage.system && !state.inventory.some(i => i.source === stage.system)
+        ? `<option value="${escapeHTML(stage.system)}" selected>${escapeHTML(stage.system)}</option>`
+        : "";
+
+      panel.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:8px;">
+          <h3 style="font-size:15px; color:var(--primary-dark);">Configuración de Etapa ${stageIdx + 1}: ${escapeHTML(stage.name)}</h3>
+          <div class="toolbar-group no-print">
+            <button type="button" class="btn btn-sm btn-secondary" onclick="promoteStageRiskToTab4('${stage.id}')">
+              ↗ Enviar riesgo crítico a Pestaña 4
+            </button>
+            ${state.flowStages.length > 1 ? `<button type="button" class="btn btn-sm btn-danger" onclick="deleteFlowStage('${stage.id}')">Eliminar etapa</button>` : ""}
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="form-group">
+            <label>Nombre de la etapa</label>
+            <input type="text" class="form-control" value="${escapeHTML(stage.name)}" oninput="updateStageField('${stage.id}', 'name', this.value)" />
+          </div>
+          <div class="form-group">
+            <label>Sistema / Fuente vinculada (desde Pestaña 2)</label>
+            <select class="form-control" onchange="updateStageField('${stage.id}', 'system', this.value)">
+              <option value="">-- Seleccionar fuente --</option>
+              ${systemOptions}
+              ${customOption}
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Responsable de la etapa</label>
+            <input type="text" class="form-control" value="${escapeHTML(stage.owner)}" oninput="updateStageField('${stage.id}', 'owner', this.value)" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Información que ingresa</label>
+            <textarea class="form-control" oninput="updateStageField('${stage.id}', 'input', this.value)">${escapeHTML(stage.input)}</textarea>
+          </div>
+          <div class="form-group">
+            <label>Información que se genera o transmite</label>
+            <textarea class="form-control" oninput="updateStageField('${stage.id}', 'output', this.value)">${escapeHTML(stage.output)}</textarea>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Validaciones necesarias</label>
+            <textarea class="form-control" oninput="updateStageField('${stage.id}', 'validations', this.value)">${escapeHTML(stage.validations)}</textarea>
+          </div>
+          <div class="form-group">
+            <label>Riesgos o puntos críticos detectados</label>
+            <textarea class="form-control" oninput="updateStageField('${stage.id}', 'risks', this.value)">${escapeHTML(stage.risks)}</textarea>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateStageField(stageId, field, value) {
+      const stage = state.flowStages.find(s => s.id === stageId);
+      if (!stage) return;
+      stage[field] = value;
+      renderFlowDiagram();
+      saveToLocalStorage(false);
+    }
+
+    function addNewFlowStage() {
+      const newId = "stg-" + Date.now();
+      const defaultSys = state.inventory.length > 0 ? state.inventory[0].source : "Sistema institucional";
+      state.flowStages.push({
+        id: newId,
+        name: "Nueva etapa de procesamiento",
+        system: defaultSys,
+        input: "Datos provenientes de la etapa anterior",
+        output: "Información transformada y validada",
+        owner: "Responsable por asignar",
+        validations: "Verificación de integridad y formato",
+        risks: "Posible pérdida de trazabilidad si no se documenta"
+      });
+      state.selectedStageId = newId;
+      renderFlowDiagram();
+      renderStageEditor();
+      saveToLocalStorage(false);
+      showToast("Nueva etapa añadida al flujo de datos.");
+    }
+
+    function deleteFlowStage(stageId) {
+      if (state.flowStages.length <= 1) return;
+      state.flowStages = state.flowStages.filter(s => s.id !== stageId);
+      state.selectedStageId = state.flowStages[0].id;
+      renderFlowDiagram();
+      renderStageEditor();
+      saveToLocalStorage(false);
+      showToast("Etapa eliminada del flujo.");
+    }
+
+    function promoteStageRiskToTab4(stageId) {
+      const stage = state.flowStages.find(s => s.id === stageId);
+      if (!stage || !stage.risks.trim()) {
+        showToast("Registre primero un riesgo o punto crítico en esta etapa.");
+        return;
+      }
+      const alreadyExists = state.risks.some(r => r.description.toLowerCase() === stage.risks.trim().toLowerCase());
+      if (alreadyExists) {
+        showToast("Este riesgo ya se encuentra registrado en la Pestaña 4.");
+        return;
+      }
+      state.risks.push({
+        id: "rsk-" + Date.now(),
+        description: stage.risks.trim(),
+        stage: stage.name,
+        type: "Interoperabilidad y continuidad",
+        prob: "Media",
+        impact: "Alto",
+        control: stage.validations ? `Aplicar validación: ${stage.validations}` : "Definir control técnico y operativo",
+        owner: stage.owner || "Líder de Proyecto",
+        status: "Identificado"
+      });
+      saveToLocalStorage(false);
+      showToast("Riesgo enviado al Registro de Riesgos (Pestaña 4).");
+    }
+
+    function renderInteroperabilityTable() {
+      const tbody = document.getElementById("interop-tbody");
+      tbody.innerHTML = state.interoperability.questions.map(q => `
+        <tr>
+          <td><strong>${escapeHTML(q.q)}</strong></td>
+          <td>
+            <select class="form-control" onchange="updateInteropQuestion('${q.id}', 'status', this.value)">
+              <option value="Sí" ${q.status === "Sí" ? "selected" : ""}>Sí</option>
+              <option value="Parcial" ${q.status === "Parcial" ? "selected" : ""}>Parcial</option>
+              <option value="No" ${q.status === "No" ? "selected" : ""}>No</option>
+            </select>
+          </td>
+          <td>
+            <input type="text" class="form-control" value="${escapeHTML(q.notes)}" oninput="updateInteropQuestion('${q.id}', 'notes', this.value)" />
+          </td>
+        </tr>
+      `).join("");
+
+      document.getElementById("interop-summary-notes").value = state.interoperability.summaryNotes || "";
+    }
+
+    function updateInteropQuestion(id, field, value) {
+      const item = state.interoperability.questions.find(q => q.id === id);
+      if (item) {
+        item[field] = value;
+        saveToLocalStorage(false);
+      }
+    }
+
+    function updateInteropSummary(value) {
+      state.interoperability.summaryNotes = value;
+      saveToLocalStorage(false);
+    }
+
+    /* ------------------------------------------------------------------------
+       6. PESTAÑA 4: PRIVACIDAD, CALIDAD Y GESTIÓN DE RIESGOS
+       ------------------------------------------------------------------------ */
+    function calculateRiskLevel(prob, impact) {
+      const pMap = { "Baja": 1, "Media": 2, "Alta": 3 };
+      const iMap = { "Bajo": 1, "Medio": 2, "Alto": 3 };
+      const score = (pMap[prob] || 1) * (iMap[impact] || 1);
+
+      if (score >= 9) return { label: "Crítico", css: "risk-critico" };
+      if (score >= 6) return { label: "Alto", css: "risk-alto" };
+      if (score >= 3) return { label: "Medio", css: "risk-medio" };
+      return { label: "Bajo", css: "risk-bajo" };
+    }
+
+    function renderRisksTable() {
+      const tbody = document.getElementById("risks-tbody");
+      if (state.risks.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; color:var(--text-muted); padding:20px;">No hay riesgos registrados.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = state.risks.map(r => {
+        const level = calculateRiskLevel(r.prob, r.impact);
+        return `
+          <tr>
+            <td><strong>${escapeHTML(r.description)}</strong></td>
+            <td>${escapeHTML(r.stage)}</td>
+            <td>${escapeHTML(r.type)}</td>
+            <td>${escapeHTML(r.prob)}</td>
+            <td>${escapeHTML(r.impact)}</td>
+            <td><span class="badge ${level.css}">${level.label}</span></td>
+            <td>${escapeHTML(r.control)}</td>
+            <td>${escapeHTML(r.owner)}</td>
+            <td>${escapeHTML(r.status)}</td>
+            <td class="no-print" style="white-space:nowrap;">
+              <button type="button" class="btn btn-sm" onclick="openRiskModal('${r.id}')">Editar</button>
+              <button type="button" class="btn btn-sm btn-danger" onclick="deleteRiskItem('${r.id}')">Eliminar</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function openRiskModal(id = null) {
+      const form = document.getElementById("form-risk");
+      form.reset();
+
+      // Poblar etapas desde Pestaña 3
+      const stageSelect = document.getElementById("risk-stage");
+      stageSelect.innerHTML = state.flowStages.map(s =>
+        `<option value="${escapeHTML(s.name)}">${escapeHTML(s.name)}</option>`
+      ).join("") + `<option value="Transversal a todo el ciclo">Transversal a todo el ciclo</option>`;
+
+      if (id) {
+        const r = state.risks.find(x => x.id === id);
+        if (!r) return;
+        document.getElementById("modal-risk-title").textContent = "Editar riesgo";
+        document.getElementById("risk-id").value = r.id;
+        document.getElementById("risk-desc").value = r.description;
+        stageSelect.value = r.stage;
+        document.getElementById("risk-type").value = r.type;
+        document.getElementById("risk-prob").value = r.prob;
+        document.getElementById("risk-impact").value = r.impact;
+        document.getElementById("risk-control").value = r.control;
+        document.getElementById("risk-owner").value = r.owner;
+        document.getElementById("risk-status").value = r.status;
+      } else {
+        document.getElementById("modal-risk-title").textContent = "Agregar nuevo riesgo";
+        document.getElementById("risk-id").value = "";
+      }
+      openModal("modal-risk");
+    }
+
+    function saveRiskItem(event) {
+      event.preventDefault();
+      const id = document.getElementById("risk-id").value;
+      const item = {
+        id: id || "rsk-" + Date.now(),
+        description: document.getElementById("risk-desc").value.trim(),
+        stage: document.getElementById("risk-stage").value,
+        type: document.getElementById("risk-type").value,
+        prob: document.getElementById("risk-prob").value,
+        impact: document.getElementById("risk-impact").value,
+        control: document.getElementById("risk-control").value.trim(),
+        owner: document.getElementById("risk-owner").value.trim(),
+        status: document.getElementById("risk-status").value
+      };
+
+      if (id) {
+        const idx = state.risks.findIndex(x => x.id === id);
+        if (idx !== -1) state.risks[idx] = item;
+        showToast("Riesgo actualizado.");
+      } else {
+        state.risks.push(item);
+        showToast("Riesgo añadido a la matriz.");
+      }
+
+      closeModal("modal-risk");
+      renderRisksTable();
+      saveToLocalStorage(false);
+    }
+
+    function deleteRiskItem(id) {
+      state.risks = state.risks.filter(x => x.id !== id);
+      renderRisksTable();
+      saveToLocalStorage(false);
+      showToast("Riesgo eliminado.");
+    }
+
+    /* Matriz RACI */
+    function renderRaciMatrix() {
+      const theadRow = document.getElementById("raci-thead-row");
+      const tbody = document.getElementById("raci-tbody");
+      const roles = state.raci.roles;
+
+      theadRow.innerHTML = `
+        <th style="min-width:240px;">Actividad de gobernanza / proyecto</th>
+        ${roles.map((role, rIdx) => `
+          <th>
+            <input type="text" class="form-control" style="font-weight:700; font-size:12px; padding:4px 6px;" value="${escapeHTML(role)}" onchange="updateRaciRoleName(${rIdx}, this.value)" />
+          </th>
+        `).join("")}
+        <th class="no-print">Acción</th>
+      `;
+
+      tbody.innerHTML = state.raci.rows.map(row => `
+        <tr>
+          <td>
+            <input type="text" class="form-control" value="${escapeHTML(row.activity)}" oninput="updateRaciActivity('${row.id}', this.value)" />
+          </td>
+          ${roles.map((_, cIdx) => {
+            const val = row.assignments[cIdx] || "I";
+            return `
+              <td style="text-align:center;">
+                <select class="raci-select raci-${val}" onchange="updateRaciCell('${row.id}', ${cIdx}, this.value)">
+                  <option value="R" ${val === "R" ? "selected" : ""}>R</option>
+                  <option value="A" ${val === "A" ? "selected" : ""}>A</option>
+                  <option value="C" ${val === "C" ? "selected" : ""}>C</option>
+                  <option value="I" ${val === "I" ? "selected" : ""}>I</option>
+                  <option value="-" ${val === "-" ? "selected" : ""}>—</option>
+                </select>
+              </td>
+            `;
+          }).join("")}
+          <td class="no-print">
+            <button type="button" class="btn btn-sm btn-danger" onclick="deleteRaciRow('${row.id}')">Eliminar</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function updateRaciRoleName(roleIdx, newName) {
+      state.raci.roles[roleIdx] = newName.trim() || `Rol ${roleIdx + 1}`;
+      saveToLocalStorage(false);
+    }
+
+    function updateRaciActivity(rowId, value) {
+      const row = state.raci.rows.find(r => r.id === rowId);
+      if (row) {
+        row.activity = value;
+        saveToLocalStorage(false);
+      }
+    }
+
+    function updateRaciCell(rowId, colIdx, value) {
+      const row = state.raci.rows.find(r => r.id === rowId);
+      if (row) {
+        row.assignments[colIdx] = value;
+        renderRaciMatrix();
+        saveToLocalStorage(false);
+      }
+    }
+
+    function addRaciRow() {
+      state.raci.rows.push({
+        id: "raci-" + Date.now(),
+        activity: "Nueva actividad de control y gobernanza",
+        assignments: state.raci.roles.map((_, i) => i === 0 ? "R" : "I")
+      });
+      renderRaciMatrix();
+      saveToLocalStorage(false);
+    }
+
+    function deleteRaciRow(rowId) {
+      state.raci.rows = state.raci.rows.filter(r => r.id !== rowId);
+      renderRaciMatrix();
+      saveToLocalStorage(false);
+    }
+
+    /* Controles de protección */
+    function renderProtectionControls() {
+      const grid = document.getElementById("protection-controls-grid");
+      grid.innerHTML = state.protectionControls.map(ctrl => `
+        <div class="control-card">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:6px;">
+            <strong style="color:var(--primary-dark); font-size:13.5px;">${escapeHTML(ctrl.title)}</strong>
+            <select class="form-control" style="width:auto; padding:3px 6px; font-size:11.5px;" onchange="updateControlField('${ctrl.id}', 'status', this.value)">
+              <option value="Planificado" ${ctrl.status === "Planificado" ? "selected" : ""}>Planificado</option>
+              <option value="En implementación" ${ctrl.status === "En implementación" ? "selected" : ""}>En implementación</option>
+              <option value="Implementado" ${ctrl.status === "Implementado" ? "selected" : ""}>Implementado</option>
+            </select>
+          </div>
+          <p style="font-size:12px; color:var(--text-secondary); margin-bottom:8px;">${escapeHTML(ctrl.desc)}</p>
+          <input type="text" class="form-control" style="font-size:12px;" value="${escapeHTML(ctrl.notes)}" placeholder="Documente la medida institucional..." oninput="updateControlField('${ctrl.id}', 'notes', this.value)" />
+        </div>
+      `).join("");
+    }
+
+    function updateControlField(id, field, value) {
+      const ctrl = state.protectionControls.find(c => c.id === id);
+      if (ctrl) {
+        ctrl[field] = value;
+        saveToLocalStorage(false);
+      }
+    }
+
+    /* ------------------------------------------------------------------------
+       7. PESTAÑA 5: GESTIÓN, PLANIFICADOR, GANTT DINÁMICO E HITOS
+       ------------------------------------------------------------------------ */
+    function addDaysToDateStr(dateStr, days) {
+      const parts = dateStr.split("-");
+      if (parts.length !== 3) return dateStr;
+      const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      d.setDate(d.getDate() + Math.max(1, Number(days)) - 1);
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const dd = String(d.getDate()).padStart(2, "0");
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function renderProjectManagementTab() {
+      renderKpiDashboard();
+      renderActivitiesTable();
+      renderGanttChart();
+      renderMilestonesTable();
+    }
+
+    function renderKpiDashboard() {
+      const total = state.activities.length;
+      const pending = state.activities.filter(a => a.status === "Pendiente").length;
+      const inProgress = state.activities.filter(a => a.status === "En curso").length;
+      const completed = state.activities.filter(a => a.status === "Completada").length;
+
+      const avgProgress = total > 0
+        ? Math.round(state.activities.reduce((acc, a) => acc + Number(a.progress || 0), 0) / total)
+        : 0;
+
+      const highRisks = state.risks.filter(r => {
+        const lvl = calculateRiskLevel(r.prob, r.impact).label;
+        return lvl === "Alto" || lvl === "Crítico";
+      }).length;
+
+      const nextMilestone = state.milestones.find(m => m.status !== "Cumplido");
+
+      document.getElementById("kpi-dashboard").innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label">Total Actividades</div>
+          <div class="kpi-value">${total}</div>
+          <div class="kpi-sub">${pending} pend. · ${inProgress} en curso · ${completed} comp.</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Avance Global del Plan</div>
+          <div class="kpi-value" style="color:var(--secondary);">${avgProgress}%</div>
+          <div class="progress-track" style="margin-top:6px;">
+            <div class="progress-fill" style="width:${avgProgress}%;"></div>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Riesgos Nivel Alto / Crítico</div>
+          <div class="kpi-value" style="color:${highRisks > 0 ? '#b91c1c' : '#166534'};">${highRisks}</div>
+          <div class="kpi-sub">De ${state.risks.length} riesgos identificados</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Próximo Hito Clave</div>
+          <div style="font-size:13px; font-weight:700; color:var(--primary-dark); margin-top:6px;">
+            ${nextMilestone ? escapeHTML(nextMilestone.name) : "Todos los hitos cumplidos"}
+          </div>
+          <div class="kpi-sub">${nextMilestone ? `Fecha objetivo: ${escapeHTML(nextMilestone.date)}` : "Proyecto finalizado"}</div>
+        </div>
+      `;
+    }
+
+    function renderActivitiesTable() {
+      const tbody = document.getElementById("activities-tbody");
+      if (state.activities.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="11" style="text-align:center; padding:20px; color:var(--text-muted);">No hay actividades planificadas.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = state.activities.map(act => {
+        const endDate = addDaysToDateStr(act.start, act.duration);
+        const depAct = state.activities.find(x => x.id === act.dep);
+        const statusClass = act.status === "Completada" ? "status-completado"
+          : act.status === "En curso" ? "status-curso" : "status-pendiente";
+
+        return `
+          <tr>
+            <td><strong>${escapeHTML(act.name)}</strong></td>
+            <td>${escapeHTML(act.phase)}</td>
+            <td>${escapeHTML(act.owner)}</td>
+            <td>
+              <input type="date" class="form-control" style="padding:4px 6px; font-size:12px;" value="${act.start}" onchange="quickUpdateActivity('${act.id}', 'start', this.value)" />
+            </td>
+            <td>
+              <input type="number" class="form-control" style="width:68px; padding:4px 6px; font-size:12px;" min="1" max="365" value="${act.duration}" onchange="quickUpdateActivity('${act.id}', 'duration', this.value)" />
+            </td>
+            <td style="white-space:nowrap;">${endDate}</td>
+            <td>${depAct ? escapeHTML(depAct.name.slice(0, 26)) + "..." : "—"}</td>
+            <td>${escapeHTML(act.priority)}</td>
+            <td>
+              <select class="form-control ${statusClass}" style="padding:4px 6px; font-size:12px; font-weight:600;" onchange="quickUpdateActivity('${act.id}', 'status', this.value)">
+                <option value="Pendiente" ${act.status === "Pendiente" ? "selected" : ""}>Pendiente</option>
+                <option value="En curso" ${act.status === "En curso" ? "selected" : ""}>En curso</option>
+                <option value="Completada" ${act.status === "Completada" ? "selected" : ""}>Completada</option>
+              </select>
+            </td>
+            <td>
+              <div style="display:flex; align-items:center; gap:5px;">
+                <input type="number" class="form-control" style="width:58px; padding:4px 5px; font-size:12px;" min="0" max="100" value="${act.progress}" onchange="quickUpdateActivity('${act.id}', 'progress', this.value)" />%
+              </div>
+            </td>
+            <td class="no-print" style="white-space:nowrap;">
+              <button type="button" class="btn btn-sm" onclick="openActivityModal('${act.id}')">Editar</button>
+              <button type="button" class="btn btn-sm btn-danger" onclick="deleteActivityItem('${act.id}')">Eliminar</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function quickUpdateActivity(id, field, value) {
+      const act = state.activities.find(a => a.id === id);
+      if (!act) return;
+      if (field === "duration") {
+        act.duration = Math.max(1, Number(value) || 1);
+      } else if (field === "progress") {
+        act.progress = Math.min(100, Math.max(0, Number(value) || 0));
+        if (act.progress === 100) act.status = "Completada";
+        else if (act.progress > 0 && act.status === "Pendiente") act.status = "En curso";
+      } else if (field === "status") {
+        act.status = value;
+        if (value === "Completada") act.progress = 100;
+        if (value === "Pendiente") act.progress = 0;
+      } else {
+        act[field] = value;
+      }
+      renderProjectManagementTab();
+      saveToLocalStorage(false);
+    }
+
+    function openActivityModal(id = null) {
+      const form = document.getElementById("form-activity");
+      form.reset();
+
+      const depSelect = document.getElementById("act-dep");
+      depSelect.innerHTML = `<option value="">Sin dependencia</option>` +
+        state.activities
+          .filter(a => a.id !== id)
+          .map(a => `<option value="${a.id}">${escapeHTML(a.name)}</option>`)
+          .join("");
+
+      if (id) {
+        const act = state.activities.find(a => a.id === id);
+        if (!act) return;
+        document.getElementById("modal-act-title").textContent = "Editar actividad";
+        document.getElementById("act-id").value = act.id;
+        document.getElementById("act-name").value = act.name;
+        document.getElementById("act-phase").value = act.phase;
+        document.getElementById("act-owner").value = act.owner;
+        document.getElementById("act-start").value = act.start;
+        document.getElementById("act-duration").value = act.duration;
+        document.getElementById("act-priority").value = act.priority;
+        depSelect.value = act.dep || "";
+        document.getElementById("act-status").value = act.status;
+        document.getElementById("act-progress").value = act.progress;
+      } else {
+        document.getElementById("modal-act-title").textContent = "Nueva actividad";
+        document.getElementById("act-id").value = "";
+        const lastAct = state.activities[state.activities.length - 1];
+        document.getElementById("act-start").value = lastAct ? addDaysToDateStr(lastAct.start, lastAct.duration) : "2026-03-02";
+        document.getElementById("act-duration").value = 7;
+        document.getElementById("act-progress").value = 0;
+      }
+      openModal("modal-activity");
+    }
+
+    function syncActivityProgressWithStatus() {
+      const status = document.getElementById("act-status").value;
+      const progInput = document.getElementById("act-progress");
+      if (status === "Completada") progInput.value = 100;
+      else if (status === "Pendiente") progInput.value = 0;
+      else if (Number(progInput.value) === 0 || Number(progInput.value) === 100) progInput.value = 50;
+    }
+
+    function saveActivityItem(event) {
+      event.preventDefault();
+      const id = document.getElementById("act-id").value;
+      const item = {
+        id: id || "act-" + Date.now(),
+        name: document.getElementById("act-name").value.trim(),
+        phase: document.getElementById("act-phase").value,
+        owner: document.getElementById("act-owner").value.trim(),
+        start: document.getElementById("act-start").value,
+        duration: Math.max(1, Number(document.getElementById("act-duration").value) || 1),
+        dep: document.getElementById("act-dep").value,
+        priority: document.getElementById("act-priority").value,
+        status: document.getElementById("act-status").value,
+        progress: Math.min(100, Math.max(0, Number(document.getElementById("act-progress").value) || 0))
+      };
+
+      if (id) {
+        const idx = state.activities.findIndex(a => a.id === id);
+        if (idx !== -1) state.activities[idx] = item;
+        showToast("Actividad actualizada en el plan y Gantt.");
+      } else {
+        state.activities.push(item);
+        showToast("Nueva actividad agregada al cronograma.");
+      }
+
+      closeModal("modal-activity");
+      renderProjectManagementTab();
+      saveToLocalStorage(false);
+    }
+
+    function deleteActivityItem(id) {
+      state.activities = state.activities.filter(a => a.id !== id);
+      state.activities.forEach(a => {
+        if (a.dep === id) a.dep = "";
+      });
+      renderProjectManagementTab();
+      saveToLocalStorage(false);
+      showToast("Actividad eliminada.");
+    }
+
+    /* Diagrama de Gantt Dinámico */
+    function renderGanttChart() {
+      const container = document.getElementById("gantt-container");
+      if (state.activities.length === 0 && state.milestones.length === 0) {
+        container.innerHTML = `<p style="padding:20px; text-align:center; color:var(--text-muted);">Agregue actividades o hitos para visualizar el Diagrama de Gantt.</p>`;
+        return;
+      }
+
+      // Calcular rango de fechas mínimo y máximo
+      const allDates = [];
+      state.activities.forEach(a => {
+        if (a.start) {
+          allDates.push(new Date(a.start + "T00:00:00").getTime());
+          const endStr = addDaysToDateStr(a.start, a.duration);
+          allDates.push(new Date(endStr + "T00:00:00").getTime());
+        }
+      });
+      state.milestones.forEach(m => {
+        if (m.date) allDates.push(new Date(m.date + "T00:00:00").getTime());
+      });
+
+      const validDates = allDates.filter(t => !isNaN(t));
+      const minTime = validDates.length ? Math.min(...validDates) : new Date("2026-03-02T00:00:00").getTime();
+      const maxTime = validDates.length ? Math.max(...validDates) : minTime + 84 * 86400000;
+
+      const dayMs = 86400000;
+      const totalDays = Math.max(14, Math.ceil((maxTime - minTime) / dayMs) + 3);
+      const totalWeeks = Math.ceil(totalDays / 7);
+
+      // Encabezados semanales
+      let weekHeaders = "";
+      for (let w = 0; w < totalWeeks; w++) {
+        const wDate = new Date(minTime + w * 7 * dayMs);
+        const label = `${String(wDate.getDate()).padStart(2, "0")}/${String(wDate.getMonth() + 1).padStart(2, "0")}`;
+        weekHeaders += `<th>Sem ${w + 1}<br><span style="font-weight:400; color:var(--text-muted);">${label}</span></th>`;
+      }
+
+      const spanMs = totalWeeks * 7 * dayMs;
+
+      // Filas de actividades
+      const activityRows = state.activities.map(act => {
+        const startMs = new Date(act.start + "T00:00:00").getTime();
+        const durMs = Math.max(1, Number(act.duration)) * dayMs;
+        const leftPct = Math.max(0, Math.min(98, ((startMs - minTime) / spanMs) * 100));
+        const widthPct = Math.max(2, Math.min(100 - leftPct, (durMs / spanMs) * 100));
+
+        const barClass = act.status === "Completada" ? "bar-completado"
+          : act.status === "En curso" ? "" : "bar-pendiente";
+
+        const depText = act.dep ? "↳ " : "";
+
+        return `
+          <tr>
+            <td class="gantt-task-cell">
+              <div>${depText}${escapeHTML(act.name)}</div>
+              <div style="font-size:10.5px; font-weight:400; color:var(--text-muted);">${escapeHTML(act.owner)} · ${act.duration}d</div>
+            </td>
+            <td colspan="${totalWeeks}" class="gantt-timeline-cell" style="background-size: ${100 / totalWeeks}% 100%;">
+              <div class="gantt-bar-container">
+                <div class="gantt-bar ${barClass}" style="left:${leftPct}%; width:${widthPct}%;" title="${escapeHTML(act.name)} (${act.progress}%)">
+                  <div class="gantt-bar-progress" style="width:${act.progress}%;"></div>
+                  <span class="gantt-bar-label">${act.progress}%</span>
+                </div>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      // Filas de hitos
+      const milestoneRows = state.milestones.map(ms => {
+        const msTime = new Date(ms.date + "T00:00:00").getTime();
+        const posPct = isNaN(msTime) ? 0 : Math.max(1, Math.min(98, ((msTime - minTime) / spanMs) * 100));
+        return `
+          <tr class="gantt-milestone-row">
+            <td class="gantt-task-cell">
+              ◆ Hito: ${escapeHTML(ms.name)}
+              <div style="font-size:10.5px; font-weight:400;">${escapeHTML(ms.date)} · ${escapeHTML(ms.status)}</div>
+            </td>
+            <td colspan="${totalWeeks}" class="gantt-timeline-cell" style="background-size: ${100 / totalWeeks}% 100%;">
+              <div class="gantt-bar-container">
+                <div class="gantt-diamond" style="left:${posPct}%; background:${ms.status === 'Cumplido' ? '#059669' : '#d97706'};" title="Hito: ${escapeHTML(ms.name)} (${escapeHTML(ms.date)})"></div>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      container.innerHTML = `
+        <table class="gantt-table">
+          <thead>
+            <tr>
+              <th class="gantt-task-col">Actividad / Hito del proyecto</th>
+              ${weekHeaders}
+            </tr>
+          </thead>
+          <tbody>
+            ${activityRows}
+            ${milestoneRows}
+          </tbody>
+        </table>
+      `;
+    }
+
+    /* Hitos y entregables */
+    function renderMilestonesTable() {
+      const tbody = document.getElementById("milestones-tbody");
+      tbody.innerHTML = state.milestones.map(ms => `
+        <tr>
+          <td><input type="text" class="form-control" value="${escapeHTML(ms.name)}" oninput="updateMilestoneField('${ms.id}', 'name', this.value)" /></td>
+          <td><input type="date" class="form-control" value="${escapeHTML(ms.date)}" onchange="updateMilestoneField('${ms.id}', 'date', this.value)" /></td>
+          <td><input type="text" class="form-control" value="${escapeHTML(ms.owner)}" oninput="updateMilestoneField('${ms.id}', 'owner', this.value)" /></td>
+          <td><input type="text" class="form-control" value="${escapeHTML(ms.criteria)}" oninput="updateMilestoneField('${ms.id}', 'criteria', this.value)" /></td>
+          <td>
+            <select class="form-control ${ms.status === 'Cumplido' ? 'status-completado' : 'status-pendiente'}" style="font-weight:600;" onchange="updateMilestoneField('${ms.id}', 'status', this.value)">
+              <option value="Pendiente" ${ms.status === "Pendiente" ? "selected" : ""}>Pendiente</option>
+              <option value="Cumplido" ${ms.status === "Cumplido" ? "selected" : ""}>Cumplido</option>
+            </select>
+          </td>
+          <td class="no-print">
+            <button type="button" class="btn btn-sm btn-danger" onclick="deleteMilestoneRow('${ms.id}')">Eliminar</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function updateMilestoneField(id, field, value) {
+      const ms = state.milestones.find(m => m.id === id);
+      if (ms) {
+        ms[field] = value;
+        renderGanttChart();
+        renderKpiDashboard();
+        saveToLocalStorage(false);
+      }
+    }
+
+    function addMilestoneRow() {
+      state.milestones.push({
+        id: "ms-" + Date.now(),
+        name: "Nuevo hito de validación",
+        date: "2026-05-25",
+        owner: state.summary.owner || "Líder de Proyecto",
+        criteria: "Entregable revisado y aprobado",
+        status: "Pendiente"
+      });
+      renderProjectManagementTab();
+      saveToLocalStorage(false);
+    }
+
+    function deleteMilestoneRow(id) {
+      state.milestones = state.milestones.filter(m => m.id !== id);
+      renderProjectManagementTab();
+      saveToLocalStorage(false);
+    }
+
+    /* ------------------------------------------------------------------------
+       8. CREACIÓN GUIADA DE ESTRUCTURA INICIAL (REGLAS LOCALES)
+       ------------------------------------------------------------------------ */
+    function generateInitialProjectStructure() {
+      const s = state.summary;
+      const leader = s.owner || "Líder del Proyecto";
+
+      // Sincronizar Acta de inicio
+      syncCharterFromSummary();
+
+      // Evaluar fuentes con identificadores directos para sugerir riesgos y controles
+      const hasDirectIds = state.inventory.some(i => i.idClass === "Identificadores directos");
+      if (hasDirectIds && !state.risks.some(r => r.description.includes("identificadores directos"))) {
+        state.risks.push({
+          id: "rsk-auto-" + Date.now(),
+          description: "Exposición de identificadores directos detectados en el inventario de datos",
+          stage: "Anonimización o transformación de datos",
+          type: "Privacidad y confidencialidad",
+          prob: "Alta",
+          impact: "Alto",
+          control: "Separación de tabla de identidad y aplicación de seudonimización antes de análisis.",
+          owner: "Oficial de Privacidad",
+          status: "Identificado"
+        });
+      }
+
+      // Asegurar que las 9 fases recomendadas estén cubiertas en el planificador
+      const standardPhases = [
+        { phase: "1. Diagnóstico y definición del alcance", task: `Definición de alcance y objetivos: ${s.name.slice(0, 45)}`, days: 7 },
+        { phase: "2. Inventario de datos y sistemas", task: "Levantamiento y clasificación de fuentes de datos clínicas y administrativas", days: 10 },
+        { phase: "3. Evaluación de interoperabilidad", task: "Análisis de formatos, identificadores y transferencias entre sistemas", days: 10 },
+        { phase: "4. Evaluación y preparación de datos", task: "Limpieza, deduplicación y reglas de validación de calidad", days: 10 },
+        { phase: "5. Anonimización y protección", task: "Implementación de reglas de anonimización y gestión de llaves", days: 9 },
+        { phase: "6. Implementación de controles", task: "Configuración de accesos RBAC, trazabilidad y salvaguardas", days: 9 },
+        { phase: "7. Pruebas y validación", task: "Pruebas de integridad de datos y validación humana de resultados", days: 7 },
+        { phase: "8. Puesta en marcha", task: "Despliegue operativo y capacitación a equipos asistenciales/analíticos", days: 7 },
+        { phase: "9. Seguimiento y mejora", task: "Monitoreo de indicadores de calidad, riesgos y mejora continua", days: 7 }
+      ];
+
+      let currentStart = "2026-03-02";
+      let prevId = "";
+
+      standardPhases.forEach((sp, index) => {
+        const exists = state.activities.some(a => a.phase === sp.phase);
+        if (!exists) {
+          const newId = "act-gen-" + index + "-" + Date.now();
+          state.activities.push({
+            id: newId,
+            name: sp.task,
+            phase: sp.phase,
+            owner: leader,
+            start: currentStart,
+            duration: sp.days,
+            dep: prevId,
+            priority: index < 6 ? "Alta" : "Media",
+            status: "Pendiente",
+            progress: 0
+          });
+          prevId = newId;
+          currentStart = addDaysToDateStr(currentStart, sp.days + 1);
+        } else {
+          const existing = state.activities.find(a => a.phase === sp.phase);
+          prevId = existing.id;
+          currentStart = addDaysToDateStr(existing.start, existing.duration + 1);
+        }
+      });
+
+      renderAll();
+      saveToLocalStorage(false);
+      showToast("Estructura inicial sugerida generada localmente. Revise y valide cada sección.");
+    }
+
+    /* ------------------------------------------------------------------------
+       9. INDICADOR GLOBAL DE COMPLETITUD DEL PROYECTO
+       ------------------------------------------------------------------------ */
+    function updateGlobalCompletionProgress() {
+      let score = 0;
+      // 1. Resumen (25%)
+      const summaryFields = ["name", "institution", "problem", "generalObj", "scope", "outcomes"];
+      const filledSummary = summaryFields.filter(k => state.summary[k] && state.summary[k].trim().length > 5).length;
+      score += (filledSummary / summaryFields.length) * 25;
+
+      // 2. Inventario (20%)
+      score += Math.min(20, state.inventory.length * 4);
+
+      // 3. Flujo e interoperabilidad (20%)
+      score += Math.min(12, state.flowStages.length * 2);
+      if (state.interoperability.summaryNotes.trim().length > 10) score += 8;
+
+      // 4. Riesgos, RACI y controles (20%)
+      score += Math.min(10, state.risks.length * 2);
+      score += Math.min(5, state.raci.rows.length);
+      const activeCtrls = state.protectionControls.filter(c => c.status !== "Planificado").length;
+      score += Math.min(5, activeCtrls);
+
+      // 5. Planificador e hitos (15%)
+      score += Math.min(10, state.activities.length * 1.2);
+      score += Math.min(5, state.milestones.length);
+
+      const finalPct = Math.min(100, Math.round(score));
+      document.getElementById("global-progress-text").textContent = `${finalPct}%`;
+      document.getElementById("global-progress-bar").style.width = `${finalPct}%`;
+    }
+
+    /* ------------------------------------------------------------------------
+       10. EXPORTACIÓN E IMPORTACIÓN (JSON / CSV) Y RESTAURACIÓN
+       ------------------------------------------------------------------------ */
+    function downloadFile(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportProjectJSON() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        application: "Healthcare Project Builder | Clínica Horizonte",
+        projectData: state
+      };
+      downloadFile("proyecto_salud_clinica_horizonte.json", JSON.stringify(payload, null, 2), "application/json");
+      showToast("Archivo JSON del proyecto descargado.");
+    }
+
+    function importProjectJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const importedState = parsed.projectData ? parsed.projectData : parsed;
+          if (!importedState.summary || !importedState.inventory || !importedState.activities) {
+            throw new Error("Estructura JSON no válida");
+          }
+          state = importedState;
+          renderAll();
+          saveToLocalStorage(false);
+          showToast("Proyecto importado correctamente desde JSON.");
+        } catch (err) {
+          showToast("Error al importar el archivo JSON. Verifique que sea un respaldo válido de esta herramienta.");
+        }
+        event.target.value = "";
+      };
+      reader.readAsText(file);
+    }
+
+    function toCSVRow(arr) {
+      return arr.map(val => `"${String(val ?? "").replace(/"/g, '""')}"`).join(",");
+    }
+
+    function exportSelectedCSV() {
+      const type = document.getElementById("csv-table-selector").value;
+      let rows = [];
+      let filename = "exportacion.csv";
+
+      if (type === "inventory") {
+        filename = "inventario_datos_clinica_horizonte.csv";
+        rows.push(toCSVRow(["Fuente/Sistema", "Tipo", "Variables", "Area Responsable", "Finalidad", "Sensibilidad", "Clasificacion ID", "Problemas", "Observaciones"]));
+        state.inventory.forEach(i => {
+          rows.push(toCSVRow([i.source, i.type, i.variables, i.area, i.purpose, i.sensitivity, i.idClass, i.problems, i.notes]));
+        });
+      } else if (type === "risks") {
+        filename = "matriz_riesgos_clinica_horizonte.csv";
+        rows.push(toCSVRow(["Riesgo", "Etapa", "Tipo", "Probabilidad", "Impacto", "Nivel Calculado", "Medida de Control", "Responsable", "Estado"]));
+        state.risks.forEach(r => {
+          rows.push(toCSVRow([r.description, r.stage, r.type, r.prob, r.impact, calculateRiskLevel(r.prob, r.impact).label, r.control, r.owner, r.status]));
+        });
+      } else {
+        filename = "plan_actividades_clinica_horizonte.csv";
+        rows.push(toCSVRow(["Actividad", "Fase", "Responsable", "Fecha Inicio", "Duracion (dias)", "Fecha Fin", "Prioridad", "Estado", "Avance (%)"]));
+        state.activities.forEach(a => {
+          rows.push(toCSVRow([a.name, a.phase, a.owner, a.start, a.duration, addDaysToDateStr(a.start, a.duration), a.priority, a.status, a.progress]));
+        });
+      }
+
+      // BOM UTF-8 para compatibilidad directa con Excel en español
+      const csvContent = "\uFEFF" + rows.join("\n");
+      downloadFile(filename, csvContent, "text/csv;charset=utf-8;");
+      showToast(`Tabla exportada a ${filename}`);
+    }
+
+    function confirmResetDemo() {
+      state = getDefaultDemoState();
+      renderAll();
+      saveToLocalStorage(false);
+      showToast("Caso demostrativo de Clínica Horizonte restaurado.");
+    }
+
+    /* ------------------------------------------------------------------------
+       11. INICIALIZACIÓN GLOBAL
+       ------------------------------------------------------------------------ */
+    function renderAll() {
+      renderSummaryTab();
+      renderInventoryTable();
+      renderFlowDiagram();
+      renderStageEditor();
+      renderInteroperabilityTable();
+      renderRisksTable();
+      renderRaciMatrix();
+      renderProtectionControls();
+      renderProjectManagementTab();
+      updateGlobalCompletionProgress();
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      renderAll();
+    });
+  </script>
+</body>
+</html>
