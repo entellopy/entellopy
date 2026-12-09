@@ -22,11 +22,13 @@ Developing practical applications that transform data into insights, support dec
 -----
 #### 2. Industry Applications: Healthcare
 Applying AI, analytics and interactive technologies to healthcare management and operations.
-* **[AI in Healthcare – Prompting Lab](https://interactiveaihealthcare-alr5mynhaymrbmx33bptnw.streamlit.app/)**: An interactive application to explore and practice AI prompting across different healthcare functions and professional scenarios.
+* **[Prompting Lab](https://interactiveaihealthcare-alr5mynhaymrbmx33bptnw.streamlit.app/)**: An interactive application to explore and practice AI prompting across different healthcare functions and professional scenarios.
 
-* **[AI in Healthcare – Operational Simulation](https://interactive-ai-healthcareops-simulation-ai-healthcarea-gedoes.streamlit.app/)**: Interactive simulation of healthcare operations, where AI-assisted decision-making supports inventory management, workforce allocation, equipment monitoring, and operational response.
+* **[Operational Simulation](https://interactive-ai-healthcareops-simulation-ai-healthcarea-gedoes.streamlit.app/)**: Interactive simulation of healthcare operations, where AI-assisted decision-making supports inventory management, workforce allocation, equipment monitoring, and operational response.
 
-* **[AI in Healthcare – Management Intelligence](https://entellopy-7a276yqvuw6wxhcjunawwe.streamlit.app/):** Interactive management intelligence dashboard that integrates several areas, identify risks, investigate trends, and support evidence-based managerial decisions.
+* **[Management Intelligence](https://entellopy-7a276yqvuw6wxhcjunawwe.streamlit.app/):** Interactive management intelligence dashboard that integrates several areas, identify risks, investigate trends, and support evidence-based managerial decisions.
+
+* **[Healthcare Project Builder](https://entellopy.github.io/entellopy/interactive_ai_healthcare/healthcare-project-management-tool/):** An interactive prototype for healthcare data management, interoperability, risk assessment and project planning.
 
 ----
 #### 3. Strategy, Economics & Research
