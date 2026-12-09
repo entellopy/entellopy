@@ -64,9 +64,3 @@ Because the project is a static, self-contained HTML application, GitHub Pages i
 **v0.1 — Initial prototype**
 
 This repository preserves the initial HTML prototype for portfolio and educational demonstration. Future iterations may include usability testing, accessibility improvements, additional validation, and refined project templates.
-
-## Author
-
-**Maria Elena Mejia**  
-Economist | Applied Analytics, AI & Strategic Intelligence  
-**Entellopy**
